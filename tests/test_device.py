@@ -387,8 +387,8 @@ def test_smoke_runs_on_cpu_and_refuses_long_runs(tmp_path):
     summary = smoke.main(["--epochs", "3", "--results-root", str(tmp_path), "--run-id", "s"])
     assert summary["provenance"]["resolved_device"] == "cpu"
     failed = [c["name"] for c in summary["checks"] if not c["passed"]]
-    assert failed in ([], ["A: training loss decreases"], ["B: training loss decreases"],
-                      ["A: training loss decreases", "B: training loss decreases"])
+    decrease = [f"{n}: loss decreases on the fixed validation batch" for n in ("A", "B")]
+    assert set(failed) <= set(decrease)  # three iterations need not lower the loss
     assert (tmp_path / "s" / "smoke_summary.json").exists()
     with pytest.raises(SystemExit):
         smoke.main(["--epochs", "15000", "--results-root", str(tmp_path)])

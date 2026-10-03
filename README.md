@@ -149,7 +149,7 @@ python smoke.py --device cuda   # short device check, 200 iterations, not a resu
 python run_ab.py --device cuda
 ```
 
-Running on a remote NVIDIA GPU (Google Colab) is described in [REMOTE_GPU.md](REMOTE_GPU.md).
+Running on a remote NVIDIA GPU is described in [REMOTE_GPU.md](REMOTE_GPU.md), with launchers for Google Colab (`colab/run_cuda.ipynb`) and Kaggle (`kaggle/run_cuda.ipynb`) that run the same code.
 
 ### Tests
 

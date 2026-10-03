@@ -13,6 +13,13 @@ checkpoint loads and evaluates on CPU. Everything is written to a new
 `results/<run-id>/` directory; `smoke_summary.json` holds every check with the
 measured value and the tolerance.
 
+The decreasing-loss check uses one fixed validation batch: the loss of the
+untrained network and of the trained network are evaluated on the same points.
+(The losses logged during training come from a new random batch at every
+iteration, so two of them are not directly comparable.) The validation batch is
+drawn from its own generator and the training run re-seeds itself, so training
+uses exactly the batches and the random stream it uses without this check.
+
 Tolerances (float32 unless stated; measured CPU against MPS at the time of writing):
   exact-solution residual, float64     < 1e-10  (same bound as the test suite)
   exact-solution residual, float32     < 1e-4   (measured 6e-7; terms are O(10), eps 1.2e-7)
@@ -35,6 +42,7 @@ from device import (CHOICES, StepTimer, memory_stats, reset_peak_memory, resolve
                     synchronize, time_inference)
 
 MAX_EPOCHS = 2000  # a smoke test must stay far from the 15000-iteration experiment
+FIXED_BATCH_SEED = 20261003  # seed of the validation generator; unrelated to any training seed
 TOL_EXACT_F64, TOL_EXACT_F32, TOL_RESIDUAL, TOL_FORWARD = 1e-10, 1e-4, 1e-5, 1e-5
 
 
@@ -44,6 +52,32 @@ def _finite(obj) -> bool:
     if isinstance(obj, (list, tuple)):
         return all(_finite(v) for v in obj)
     return obj is None or isinstance(obj, (str, bool)) or math.isfinite(obj)
+
+
+def fixed_batch(device="cpu") -> dict:
+    """One fixed validation batch with the point counts of a training batch.
+
+    It is drawn on CPU from its own generator and then moved, so it is the same on
+    every device and on every call, and the global (training) RNG is not touched.
+    """
+    g = torch.Generator().manual_seed(FIXED_BATCH_SEED)
+    batch = dict(x_ic=torch.rand(200, 1, generator=g), t_bc=torch.rand(100, 1, generator=g) * pinn.T,
+                 x_pde=torch.rand(2000, 1, generator=g), t_pde=torch.rand(2000, 1, generator=g) * pinn.T)
+    return {k: v.to(device) for k, v in batch.items()}
+
+
+def fixed_batch_loss(model, batch: dict, derivative_bc: bool) -> dict:
+    """The loss of `pinn.train` (same terms, unit weights) evaluated on `batch`."""
+    x_ic, t_ic = batch["x_ic"], torch.zeros_like(batch["x_ic"])
+    loss_ic = torch.mean((model(x_ic, t_ic) - pinn.u_exact(x_ic, t_ic)) ** 2)
+    loss_bc_u, loss_bc_ux = pinn.periodic_bc_losses(model, batch["t_bc"], derivative_bc)
+    loss_bc = loss_bc_u if loss_bc_ux is None else loss_bc_u + loss_bc_ux
+    x = batch["x_pde"].clone().requires_grad_(True)
+    t = batch["t_pde"].clone().requires_grad_(True)
+    loss_pde = torch.mean(pinn.pde_residual(model, x, t) ** 2)
+    loss = loss_ic + loss_bc + loss_pde
+    return dict(loss=loss.item(), pde=loss_pde.item(), ic=loss_ic.item(), bc_u=loss_bc_u.item(),
+                bc_ux=None if loss_bc_ux is None else loss_bc_ux.item())
 
 
 def _grid(nx: int = 300, nt: int = 150):
@@ -111,9 +145,17 @@ def main(argv=None) -> dict:
 
     # --- short training of both formulations ---
     grid_x, grid_t = _grid()
+    batch = fixed_batch(device)
     results = {}
     for name, derivative_bc in (("A", False), ("B", True)):
         print(f"formulation {name}, seed {args.seed}, {args.epochs} iterations on {device}", flush=True)
+        # Loss of the untrained network on the fixed validation batch. `train` seeds itself, so
+        # this is the initialisation of the run below, and that run is not affected by it.
+        untrained = pinn.train(n_epochs=0, derivative_bc=derivative_bc, seed=args.seed, verbose=False,
+                               device=device)
+        fixed_initial = fixed_batch_loss(untrained, batch, derivative_bc)
+        del untrained
+
         timer = StepTimer(device, block=25, warmup=50)
         reset_peak_memory(device)
         synchronize(device)
@@ -123,12 +165,16 @@ def main(argv=None) -> dict:
         synchronize(device)
         train_wall_s = time.perf_counter() - t0
         train_memory = memory_stats(device)
+        fixed_final = fixed_batch_loss(model, batch, derivative_bc)  # same points as fixed_initial
 
         check(f"{name}: every parameter is on {device.type}",
               all(p.device.type == device.type for p in model.parameters()))
-        check(f"{name}: all loss components are finite", _finite(history))
-        check(f"{name}: training loss decreases", history[-1]["loss"] < history[0]["loss"],
-              first=history[0]["loss"], last=history[-1]["loss"])
+        check(f"{name}: all loss components are finite",
+              _finite(history) and _finite(fixed_initial) and _finite(fixed_final))
+        check(f"{name}: loss decreases on the fixed validation batch",
+              fixed_final["loss"] < fixed_initial["loss"],
+              fixed_batch_initial_loss=fixed_initial["loss"], fixed_batch_final_loss=fixed_final["loss"],
+              training_batch_loss_first=history[0]["loss"], training_batch_loss_last=history[-1]["loss"])
 
         reset_peak_memory(device)
         synchronize(device)
@@ -157,6 +203,9 @@ def main(argv=None) -> dict:
 
         results[name] = dict(
             epochs=args.epochs, seed=args.seed, history=history, metrics=metrics,
+            fixed_batch_initial_loss=fixed_initial["loss"], fixed_batch_final_loss=fixed_final["loss"],
+            fixed_batch=dict(generator_seed=FIXED_BATCH_SEED, points=dict(pde=2000, ic=200, bc=100),
+                             initial=fixed_initial, final=fixed_final),
             timing=dict(train_wall_s=train_wall_s, optimization_step=timer.summary(),
                         evaluation_s=evaluation_s, inference=time_inference(model, device)),
             memory=dict(training=train_memory, evaluation=eval_memory))
