@@ -13,9 +13,16 @@ satisfy the physics throughout the domain.
 The PDE is second order in x, so a well-posed periodic problem needs both
 value and derivative periodicity. `derivative_bc=False` in `train` reproduces
 the original value-only formulation (kept for the controlled comparison).
+
+CPU is the default device. With `device="mps"` or `device="cuda"` the model is
+still initialised on CPU and every random point is still drawn from the CPU
+generator, in the same order, and only then moved to the accelerator, so the
+initialisation and the sampled points do not depend on the device.
 """
 
 import argparse
+import time
+from pathlib import Path
 
 import torch
 import torch.nn as nn
@@ -23,6 +30,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+from device import CHOICES, resolve_device, synchronize
 
 torch.manual_seed(42)
 np.random.seed(42)
@@ -95,42 +104,68 @@ def periodic_bc_losses(model: nn.Module, t: torch.Tensor, derivative: bool = Tru
 
 
 # ---------------------------------------------------------------------------
+# Sampling
+# ---------------------------------------------------------------------------
+
+def sample_batch(device="cpu"):
+    """One training batch: (x_ic, t_ic, t_bc, x_pde, t_pde) on `device`.
+
+    All random numbers come from the CPU generator in the fixed order x_ic, t_bc,
+    x_pde, t_pde, whatever the device, and are transferred afterwards. The
+    collocation points get `requires_grad` after the transfer, so they are leaves
+    on `device`.
+    """
+    x_ic = torch.rand(200, 1)
+    t_ic = torch.zeros(200, 1)
+    t_bc = torch.rand(100, 1) * T
+    x_pde = torch.rand(2000, 1)
+    t_pde = torch.rand(2000, 1) * T
+    return (x_ic.to(device), t_ic.to(device), t_bc.to(device),
+            x_pde.to(device).requires_grad_(True), t_pde.to(device).requires_grad_(True))
+
+
+# ---------------------------------------------------------------------------
 # Training
 # ---------------------------------------------------------------------------
 
 def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
-          seed: int | None = None, verbose: bool = True, return_history: bool = False):
+          seed: int | None = None, verbose: bool = True, return_history: bool = False,
+          device="cpu", timer=None):
     """Train the PINN. `derivative_bc=False` is the original value-only periodic BC.
 
     `seed` re-seeds torch/numpy before the network is built (the module-level
     seed of 42 is used when None). With `return_history=True` returns
     (model, history), history being the component losses of the current batch
     every 500 epochs and at the last epoch.
+
+    `device` is `cpu` (default), `mps`, `cuda` or `auto`; the network is built on
+    CPU and then moved. `timer` is an optional `device.StepTimer` that records
+    synchronised optimisation-step times (logging is outside the timed blocks).
     """
+    device = resolve_device(device)
     if seed is not None:
         torch.manual_seed(seed)
         np.random.seed(seed)
-    model = PINN(width=64, depth=4)
+    model = PINN(width=64, depth=4).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=5000, gamma=0.5)
     history = []
 
     for epoch in range(n_epochs):
+        log_now = epoch % 500 == 0 or epoch == n_epochs - 1
+        if timer is not None:
+            timer.begin_step()
         optimizer.zero_grad()
+        x_ic, t_ic, t_bc, x_pde, t_pde = sample_batch(device)
 
         # --- initial condition points ---
-        x_ic = torch.rand(200, 1)
-        t_ic = torch.zeros(200, 1)
         loss_ic = torch.mean((model(x_ic, t_ic) - u_exact(x_ic, t_ic)) ** 2)
 
         # --- periodic boundary condition: u(0,t) = u(1,t), u_x(0,t) = u_x(1,t) ---
-        t_bc = torch.rand(100, 1) * T
         loss_bc_u, loss_bc_ux = periodic_bc_losses(model, t_bc, derivative_bc)
         loss_bc = loss_bc_u if loss_bc_ux is None else loss_bc_u + loss_bc_ux
 
         # --- PDE collocation points ---
-        x_pde = torch.rand(2000, 1).requires_grad_(True)
-        t_pde = (torch.rand(2000, 1) * T).requires_grad_(True)
         r = pde_residual(model, x_pde, t_pde)
         loss_pde = torch.mean(r ** 2)
 
@@ -138,8 +173,10 @@ def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
         loss.backward()
         optimizer.step()
         scheduler.step()
+        if timer is not None:
+            timer.end_step(flush=log_now)
 
-        if epoch % 500 == 0 or epoch == n_epochs - 1:
+        if log_now:
             history.append(dict(
                 epoch=epoch, loss=loss.item(), pde=loss_pde.item(), ic=loss_ic.item(),
                 bc_u=loss_bc_u.item(),
@@ -147,8 +184,8 @@ def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
 
         if verbose and epoch % 1000 == 0:
             with torch.no_grad():
-                x_t = torch.linspace(0, 1, 200).unsqueeze(1)
-                t_t = torch.full((200, 1), T)
+                x_t = torch.linspace(0, 1, 200).unsqueeze(1).to(device)
+                t_t = torch.full((200, 1), T).to(device)
                 l2 = torch.mean((model(x_t, t_t) - u_exact(x_t, t_t)) ** 2).sqrt()
             print(f"epoch {epoch:5d}  loss={loss.item():.3e}  L2_err(t=T)={l2.item():.3e}")
 
@@ -156,10 +193,33 @@ def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
 
 
 # ---------------------------------------------------------------------------
+# Checkpoints
+# ---------------------------------------------------------------------------
+
+def save_checkpoint(model: nn.Module, path) -> None:
+    """Save the state dict as CPU tensors, so it loads on a machine without the accelerator."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()}, path)
+
+
+def load_checkpoint(path, device="cpu") -> PINN:
+    """Load a checkpoint onto CPU, whatever device wrote it, then move it to `device`."""
+    model = PINN()
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
+    return model.to(resolve_device(device))
+
+
+# ---------------------------------------------------------------------------
 # Visualisation
 # ---------------------------------------------------------------------------
 
-def plot(model: PINN, filename: str = "pinn_result.png") -> None:
+def plot(model: PINN, filename: str = "pinn_result.png") -> float:
+    """Three-panel figure and the relative L2 error on the 300 x 150 grid (also returned).
+
+    The network is evaluated on the device its parameters are on.
+    """
+    device = next(model.parameters()).device
     nx, nt = 300, 150
     x = torch.linspace(0, 1, nx)
     t = torch.linspace(0, T, nt)
@@ -168,8 +228,8 @@ def plot(model: PINN, filename: str = "pinn_result.png") -> None:
     T_flat  = Tt.reshape(-1, 1)
 
     with torch.no_grad():
-        u_pred = model(X_flat, T_flat).reshape(nx, nt).numpy()
-    u_ref = u_exact(X_flat, T_flat).reshape(nx, nt).numpy()
+        u_pred = model(X_flat.to(device), T_flat.to(device)).reshape(nx, nt).detach().cpu().numpy()
+    u_ref = u_exact(X_flat, T_flat).reshape(nx, nt).detach().cpu().numpy()
     err   = np.abs(u_pred - u_ref)
 
     fig, axes = plt.subplots(1, 3, figsize=(14, 4))
@@ -195,21 +255,65 @@ def plot(model: PINN, filename: str = "pinn_result.png") -> None:
     )
     plt.tight_layout()
     plt.savefig(filename, dpi=150)
+    plt.close(fig)
     print(f"Saved {filename}")
 
     l2_rel = np.linalg.norm(u_pred - u_ref) / np.linalg.norm(u_ref)
     print(f"Relative L2 error over full domain: {l2_rel:.3e}")
+    return float(l2_rel)
 
 
 # ---------------------------------------------------------------------------
 
-if __name__ == "__main__":
+def main(argv=None) -> Path:
+    """Train one network and write its figure. Returns the figure path.
+
+    By default everything goes into a new `results/<run-id>/` directory. The
+    historical tracked figures are never written.
+    """
+    import runs
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     parser.add_argument("--bc", choices=["value", "value+derivative"], default="value+derivative",
                         help="periodic BC: value only (original) or value + derivative (default)")
-    parser.add_argument("--out", default=None, help="output figure (default depends on --bc)")
-    args = parser.parse_args()
+    parser.add_argument("--device", choices=CHOICES, default="cpu",
+                        help="cpu (default), mps, cuda, or auto (cuda, then mps, then cpu)")
+    parser.add_argument("--epochs", type=int, default=15000)
+    parser.add_argument("--out", default=None,
+                        help="figure path (default: inside a new results/<run-id>/ directory)")
+    parser.add_argument("--results-root", default="results")
+    parser.add_argument("--run-id", default=None, help="default: <UTC time>_<device>_<git sha>")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="allow replacing an existing run directory or --out file "
+                             "(tracked files are never replaced)")
+    args = parser.parse_args(argv)
+
+    device = resolve_device(args.device)
     derivative_bc = args.bc == "value+derivative"
-    out = args.out or ("pinn_result_value_derivative.png" if derivative_bc else "pinn_result.png")
-    model = train(derivative_bc=derivative_bc)
-    plot(model, out)
+    run_dir = None
+    if args.out:
+        out = runs.safe_output_path(args.out, args.overwrite)
+    else:
+        run_dir = runs.make_run_dir(device, args.results_root, args.run_id, args.overwrite)
+        name = "pinn_result_value_derivative.png" if derivative_bc else "pinn_result.png"
+        out = runs.safe_output_path(run_dir / name, args.overwrite)
+    print(f"device: requested {args.device}, resolved {device}")
+
+    synchronize(device)
+    t0 = time.perf_counter()
+    model = train(n_epochs=args.epochs, derivative_bc=derivative_bc, device=device)
+    synchronize(device)
+    train_wall_s = time.perf_counter() - t0
+    l2_rel = plot(model, str(out))
+    if run_dir is not None:
+        save_checkpoint(model, runs.safe_output_path(run_dir / "model.pt", args.overwrite))
+        runs.write_json(run_dir / "run.json", dict(
+            config=dict(bc=args.bc, derivative_bc=derivative_bc, epochs=args.epochs, seed=42),
+            provenance=runs.provenance(args.device, device),
+            train_wall_s=train_wall_s, relative_l2_u=l2_rel), args.overwrite)
+        print(f"run directory: {run_dir}")
+    return out
+
+
+if __name__ == "__main__":
+    main()

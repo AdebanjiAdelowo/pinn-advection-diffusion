@@ -124,16 +124,33 @@ The corrected loss enforces the intended periodic derivative condition and reduc
 
 ```bash
 pip install -r requirements.txt
-python pinn.py                  # formulation B; writes pinn_result_value_derivative.png
-python pinn.py --bc value       # formulation A (original); writes pinn_result.png
+python pinn.py                  # formulation B
+python pinn.py --bc value       # formulation A (original)
 ```
+
+Every execution writes into its own new directory `results/<run-id>/`, where the run id is the UTC time, the device and the git commit. The committed files `pinn_result.png` and `results/ab_results*` are the historical results: no command writes to them, and an existing run directory is not replaced unless `--overwrite` is given.
 
 Reproduce the comparison and figures (about 25 min for five seeds at 15 000 epochs on a laptop CPU):
 
 ```bash
-python run_ab.py --seeds 42 0 1 2 3 --work-dir runs --out results/ab_results.json
-python run_ab.py --seeds 42 0 1 2 3 --epochs 30000 --work-dir runs30k --out results/ab_results_30000epochs.json
-python plot_ab.py --results results/ab_results.json --work-dir runs --out-dir results
+python run_ab.py --seeds 42 0 1 2 3
+python run_ab.py --seeds 42 0 1 2 3 --epochs 30000
+python plot_ab.py --run-dir results/<run-id>
 ```
 
-Tests (need `pytest`): `python -m pytest tests -q`. They check the boundary loss terms, the autograd connection of $u_x$, that the exact solution satisfies the PDE and both periodicity conditions, the relative-error formula, and that `derivative_bc=False` reproduces the original training loop exactly.
+`run_ab.py` trains every run of every execution (nothing is cached), and stores the per-run records, the checkpoints, the timings and the environment in the run directory. `plot_ab.py` writes its figures to `results/<run-id>/figures/`.
+
+### Devices
+
+All scripts take `--device cpu|mps|cuda|auto`. CPU is the default and is the device of every result in this README. An explicit `mps` or `cuda` that is not available is an error, and `auto` picks CUDA, then MPS, then CPU. On an accelerator the network is still initialised on CPU and the training points are still drawn from the CPU random generator before being moved, so the initialisation and the points are the same on every device; the trained networks then agree up to floating-point round-off accumulated over the optimisation, not bit for bit.
+
+```bash
+python smoke.py --device cuda   # short device check, 200 iterations, not a result
+python run_ab.py --device cuda
+```
+
+Running on a remote NVIDIA GPU (Google Colab) is described in [REMOTE_GPU.md](REMOTE_GPU.md).
+
+### Tests
+
+`python -m pytest tests -q` (needs `pytest`). The tests check the boundary loss terms, the autograd connection of $u_x$, that the exact solution satisfies the PDE and both periodicity conditions, the relative-error formula, and that `derivative_bc=False` reproduces the original training loop exactly. They also check device selection, that the sampled points are identical on CPU and on an accelerator, that checkpoints load on CPU, and that the historical result files cannot be overwritten.

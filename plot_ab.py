@@ -1,10 +1,14 @@
 """
-Figures for the A/B comparison, from the checkpoints and JSON written by run_ab.py.
+Figures for the A/B comparison, from a run directory written by run_ab.py.
 
-    python plot_ab.py --results results/ab_results.json --work-dir runs --out-dir results
+    python plot_ab.py --run-dir results/<run-id>
 
-Writes periodicity_mismatch.png, ab_seeds.png and pinn_result_value_derivative.png
-(the same three-panel figure as pinn_result.png, for formulation B, first seed).
+Reads <run-dir>/ab_results.json and <run-dir>/checkpoints/, and writes
+periodicity_mismatch.png, ab_seeds.png and pinn_result_value_derivative.png (the
+same three-panel figure as pinn_result.png, for formulation B, first seed) into
+<run-dir>/figures/. The committed historical figures are never written.
+
+Checkpoints are loaded onto CPU whatever device trained them, then moved to --device.
 """
 
 import argparse
@@ -15,10 +19,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import torch
 
 import diagnostics
 import pinn
+from device import CHOICES, resolve_device
+from runs import safe_output_path
 
 COLOR = {"A": "#2a78d6", "B": "#eb6834"}          # blue / orange, checked with validate_palette
 STYLE = {"A": dict(ls="-", marker="o"), "B": dict(ls="--", marker="s")}
@@ -33,13 +38,11 @@ def style(ax):
         ax.spines[s].set_visible(False)
 
 
-def load(work_dir: Path, name: str, seed: int) -> pinn.PINN:
-    model = pinn.PINN()
-    model.load_state_dict(torch.load(work_dir / f"{name}_seed{seed}.pt"))
-    return model
+def load(ckpt_dir: Path, name: str, seed: int, device="cpu") -> pinn.PINN:
+    return pinn.load_checkpoint(ckpt_dir / f"{name}_seed{seed}.pt", device)
 
 
-def periodicity_figure(work_dir: Path, seed: int, out: Path):
+def periodicity_figure(ckpt_dir: Path, seed: int, out: Path, device="cpu"):
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
     floor = diagnostics.periodicity_diagnostics(diagnostics.ExactSolution())
     floors = (floor["value"]["rms"], floor["derivative"]["rms"])
@@ -47,7 +50,8 @@ def periodicity_figure(work_dir: Path, seed: int, out: Path):
             axes, ("E_u", "E_ux"),
             (r"Value mismatch  $|u(0,t)-u(1,t)|$", r"Derivative mismatch  $|u_x(0,t)-u_x(1,t)|$"), floors):
         for name in ("A", "B"):
-            per = diagnostics.periodicity_diagnostics(load(work_dir, name, seed))
+            per = diagnostics.periodicity_diagnostics(load(ckpt_dir, name, seed, device),
+                                                      device=device)
             ax.semilogy(per["t"], np.abs(per[key]) + 1e-12, color=COLOR[name], lw=1.2,
                         ls=STYLE[name]["ls"], label=LABEL[name])
         ax.axhline(fl, color="#7a7975", lw=1, ls=":", label="float32 round-off floor (exact solution, RMS)")
@@ -90,18 +94,27 @@ def seeds_figure(results: dict, out: Path):
     plt.close(fig)
 
 
-def main():
+def main(argv=None) -> Path:
+    """Write the figures of one run. Returns the figure directory."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", default="results/ab_results.json")
-    ap.add_argument("--work-dir", default="runs")
-    ap.add_argument("--out-dir", default="results")
-    args = ap.parse_args()
-    work_dir, out_dir = Path(args.work_dir), Path(args.out_dir)
-    results = json.loads(Path(args.results).read_text())
+    ap.add_argument("--run-dir", required=True, help="a results/<run-id>/ directory from run_ab.py")
+    ap.add_argument("--out-dir", default=None, help="default: <run-dir>/figures")
+    ap.add_argument("--device", choices=CHOICES, default="cpu")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="allow replacing existing figures (tracked files are never replaced)")
+    args = ap.parse_args(argv)
+    run_dir = Path(args.run_dir)
+    out_dir = Path(args.out_dir) if args.out_dir else run_dir / "figures"
+    device = resolve_device(args.device)
+    results = json.loads((run_dir / "ab_results.json").read_text())
     seed = results["config"]["seeds"][0]
-    periodicity_figure(work_dir, seed, out_dir / "periodicity_mismatch.png")
-    seeds_figure(results, out_dir / "ab_seeds.png")
-    pinn.plot(load(work_dir, "B", seed), str(out_dir / "pinn_result_value_derivative.png"))
+    outs = [safe_output_path(out_dir / f, args.overwrite) for f in
+            ("periodicity_mismatch.png", "ab_seeds.png", "pinn_result_value_derivative.png")]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    periodicity_figure(run_dir / "checkpoints", seed, outs[0], device)
+    seeds_figure(results, outs[1])
+    pinn.plot(load(run_dir / "checkpoints", "B", seed, device), str(outs[2]))
+    return out_dir
 
 
 if __name__ == "__main__":

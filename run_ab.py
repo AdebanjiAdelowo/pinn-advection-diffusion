@@ -9,29 +9,35 @@ batches (the RNG stream is identical), the same optimiser, schedule, epochs and
 unit loss weights. The only difference is the extra derivative-mismatch term in B.
 
 Every metric is computed after training by `diagnostics`, independently of the
-training loss. Per-run results and checkpoints go to --work-dir; the aggregate
-goes to --out (JSON) and a flat CSV next to it.
+training loss. Each execution writes into its own new directory
+`results/<run-id>/` (run id: UTC timestamp, resolved device, git SHA):
 
-    python run_ab.py --seeds 42 0 1 2 3 --work-dir runs --out results/ab_results.json
+    ab_results.json, ab_results.csv    aggregate over all runs
+    runs/<F>_seed<S>.json              one record per run
+    checkpoints/<F>_seed<S>.pt         CPU-portable state dicts
+
+Nothing is cached or resumed: every run of every execution is trained, so a
+result can never come from another device or another epoch count. The committed
+historical files directly under results/ are never written.
+
+    python run_ab.py --seeds 42 0 1 2 3
+    python run_ab.py --seeds 42 0 1 2 3 --device cuda
 """
 
 import argparse
 import csv
-import hashlib
-import json
-import platform
-import subprocess
 import time
 from pathlib import Path
 
 import numpy as np
-import torch
 
 import diagnostics
 import pinn
+import runs as runlib
+from device import (CHOICES, StepTimer, memory_stats, reset_peak_memory, resolve_device,
+                    synchronize, time_inference)
 
 FORMULATIONS = {"A": False, "B": True}  # name -> derivative_bc
-HERE = Path(__file__).resolve().parent
 
 FLAT = {  # CSV column -> path into the metrics dict
     "rel_l2_u": ("accuracy", "relative_l2_u"),
@@ -52,47 +58,51 @@ FLAT = {  # CSV column -> path into the metrics dict
 }
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def git(*args) -> str:
-    return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True).stdout.strip()
-
-
-def environment() -> dict:
-    return dict(
-        python=platform.python_version(), torch=torch.__version__, numpy=np.__version__,
-        platform=platform.platform(), machine=platform.machine(), device="cpu",
-        torch_threads=torch.get_num_threads(),
-        git_head=git("rev-parse", "HEAD"), git_dirty=bool(git("status", "--porcelain")),
-        source_sha256={f: sha256(HERE / f) for f in ("pinn.py", "diagnostics.py", "run_ab.py")},
-    )
-
-
 def get(d: dict, path: tuple):
     for key in path:
         d = d[key]
     return d
 
 
-def run_one(name: str, seed: int, epochs: int, work_dir: Path) -> dict:
-    record = work_dir / f"{name}_seed{seed}.json"
-    if record.exists():
-        return json.loads(record.read_text())
+def run_one(name: str, seed: int, epochs: int, device, run_dir: Path,
+            overwrite: bool = False) -> dict:
+    """Train and evaluate one network on `device`. Always trains: there is no cache."""
+    timer = StepTimer(device)
+
+    # --- training: synchronised wall time and CUDA peak memory ---
+    reset_peak_memory(device)
+    synchronize(device)
     t0 = time.perf_counter()
     model, history = pinn.train(n_epochs=epochs, derivative_bc=FORMULATIONS[name], seed=seed,
-                                verbose=False, return_history=True)
+                                verbose=False, return_history=True, device=device, timer=timer)
+    synchronize(device)
     runtime = time.perf_counter() - t0
-    torch.save(model.state_dict(), work_dir / f"{name}_seed{seed}.pt")
+    train_memory = memory_stats(device)
+
+    pinn.save_checkpoint(model, runlib.safe_output_path(
+        run_dir / "checkpoints" / f"{name}_seed{seed}.pt", overwrite))
+
+    # --- evaluation: its own time and its own memory window ---
+    reset_peak_memory(device)
+    synchronize(device)
+    t0 = time.perf_counter()
+    metrics = diagnostics.all_metrics(model, device=device)
+    synchronize(device)
+    evaluation_s = time.perf_counter() - t0
+    eval_memory = memory_stats(device)
+
     result = dict(formulation=name, derivative_bc=FORMULATIONS[name], seed=seed, epochs=epochs,
-                  runtime_s=runtime, final_batch=history[-1], history=history,
-                  metrics=diagnostics.all_metrics(model))
-    record.write_text(json.dumps(result, indent=1))
-    print(f"{name} seed={seed:<3d} rel_L2={result['metrics']['accuracy']['relative_l2_u']:.3e} "
-          f"value_rms={result['metrics']['periodicity']['value']['rms']:.2e} "
-          f"deriv_rms={result['metrics']['periodicity']['derivative']['rms']:.2e} "
-          f"runtime={runtime:.0f}s", flush=True)
+                  device=str(device), runtime_s=runtime,
+                  timing=dict(train_wall_s=runtime, optimization_step=timer.summary(),
+                              evaluation_s=evaluation_s, inference=time_inference(model, device)),
+                  memory=dict(training=train_memory, evaluation=eval_memory),
+                  final_batch=history[-1], history=history, metrics=metrics)
+    runlib.write_json(run_dir / "runs" / f"{name}_seed{seed}.json", result, overwrite)
+    step = result["timing"]["optimization_step"]["median_step_s"]
+    print(f"{name} seed={seed:<3d} {device} rel_L2={metrics['accuracy']['relative_l2_u']:.3e} "
+          f"value_rms={metrics['periodicity']['value']['rms']:.2e} "
+          f"deriv_rms={metrics['periodicity']['derivative']['rms']:.2e} "
+          f"train={runtime:.1f}s step={'n/a' if step is None else f'{step * 1e3:.2f}ms'}", flush=True)
     return result
 
 
@@ -102,21 +112,31 @@ def stats(values) -> dict:
                 median=float(np.median(v)), min=float(v.min()), max=float(v.max()))
 
 
-def main():
+def main(argv=None) -> Path:
+    """Run the comparison. Returns the run directory."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seeds", type=int, nargs="+", default=[42, 0, 1, 2, 3])
     ap.add_argument("--epochs", type=int, default=15000)
     ap.add_argument("--formulations", nargs="+", default=list(FORMULATIONS), choices=list(FORMULATIONS))
     ap.add_argument("--note", default=None, help="free-text caveat stored in the result config")
-    ap.add_argument("--work-dir", default="runs")
-    ap.add_argument("--out", default="results/ab_results.json")
-    args = ap.parse_args()
+    ap.add_argument("--device", choices=CHOICES, default="cpu",
+                    help="cpu (default), mps, cuda, or auto (cuda, then mps, then cpu)")
+    ap.add_argument("--results-root", default="results", help="parent of the new run directory")
+    ap.add_argument("--run-id", default=None, help="default: <UTC time>_<device>_<git sha>")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="allow replacing an existing run directory (every run is still retrained; "
+                         "tracked files are never replaced)")
+    args = ap.parse_args(argv)
 
-    work_dir, out = Path(args.work_dir), Path(args.out)
-    work_dir.mkdir(parents=True, exist_ok=True)
-    out.parent.mkdir(parents=True, exist_ok=True)
+    device = resolve_device(args.device)
+    run_dir = runlib.make_run_dir(device, args.results_root, args.run_id, args.overwrite)
+    out = runlib.safe_output_path(run_dir / "ab_results.json", args.overwrite)
+    csv_path = runlib.safe_output_path(out.with_suffix(".csv"), args.overwrite)
+    provenance = runlib.provenance(args.device, device)
+    print(f"device: requested {args.device}, resolved {device}; run directory: {run_dir}", flush=True)
 
-    runs = [run_one(name, seed, args.epochs, work_dir) for seed in args.seeds for name in args.formulations]
+    runs = [run_one(name, seed, args.epochs, device, run_dir, args.overwrite)
+            for seed in args.seeds for name in args.formulations]
 
     summary = {name: {"n_seeds": len(args.seeds),
                       **{col: stats([get(r["metrics"], p) for r in runs if r["formulation"] == name])
@@ -128,28 +148,33 @@ def main():
         network=dict(width=64, depth=4, activation="tanh"),
         optimizer="Adam, lr 1e-3, StepLR(step 5000, gamma 0.5)", epochs=args.epochs,
         points_per_epoch=dict(pde=2000, ic=200, bc=100), resampled_every_epoch=True,
+        sampling="CPU generator, then transferred to the device",
         loss_weights=dict(pde=1.0, ic=1.0, bc_value=1.0, bc_derivative_B_only=1.0),
-        seeds=args.seeds, note=args.note, evaluation=dict(
+        formulations=args.formulations, seeds=args.seeds, note=args.note,
+        requested_device=args.device, resolved_device=str(device), evaluation=dict(
             accuracy_grid="300 x 150 uniform (x in [0,1], t in [0,T]), as in pinn.plot",
             pde_residual_grid="201 x 101 uniform including boundaries",
             initial_condition_grid="1001 uniform x at t=0",
-            periodicity_grid="2001 uniform t in [0,T]"))
-    out.write_text(json.dumps(dict(config=config, environment=environment(), summary=summary,
-                                   runs=runs), indent=1))
+            periodicity_grid="2001 uniform t in [0,T]",
+            reference="exact solution, float64, on CPU"))
+    runlib.write_json(out, dict(config=config, environment=provenance, summary=summary, runs=runs),
+                      args.overwrite)
 
-    csv_path = out.with_suffix(".csv")
     with csv_path.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["formulation", "seed", "runtime_s", *FLAT,
                     "final_batch_loss", "final_batch_pde", "final_batch_ic", "final_batch_bc_u",
-                    "final_batch_bc_ux"])
+                    "final_batch_bc_ux", "device", "epochs", "median_step_s"])
         for r in runs:
             fb = r["final_batch"]
+            step = r["timing"]["optimization_step"]["median_step_s"]
             w.writerow([r["formulation"], r["seed"], f"{r['runtime_s']:.1f}",
                         *[f"{get(r['metrics'], p):.6e}" for p in FLAT.values()],
                         *[("" if fb[k] is None else f"{fb[k]:.6e}") for k in
-                          ("loss", "pde", "ic", "bc_u", "bc_ux")]])
+                          ("loss", "pde", "ic", "bc_u", "bc_ux")],
+                        r["device"], r["epochs"], "" if step is None else f"{step:.6e}"])
     print(f"wrote {out} and {csv_path}")
+    return run_dir
 
 
 if __name__ == "__main__":
