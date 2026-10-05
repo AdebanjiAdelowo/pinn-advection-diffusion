@@ -1,0 +1,79 @@
+# Printed output of the Kaggle session of 3 October 2026 (RUN_ID kaggle_20261003T201630Z_cuda_00f43dc).
+# Extracted verbatim from the executed notebook notebook0ec6b1e907.ipynb,
+# sha256 6b1f919d88556e0e207c0433718f110ef4e07d7641dfa4a17300b758080ab353.
+# No result files or checkpoints of this session were retained: these lines are the only record,
+# so its numbers are known to printed precision only. Lines starting with '#' are added here.
+# The cells of that notebook carry execution counts 27 to 44: the kernel had executed 26 cells before this run.
+
+# --- environment (cell [environment], lines after the nvidia-smi table) ---
+python             3.13.15
+platform           Linux-6.18.48+-x86_64-with-glibc2.39
+torch              2.11.0+cu128
+torch_cuda         12.8
+cudnn              91900
+cuda_available     True
+cuda_device_count  2
+gpu_names          ['Tesla T4', 'Tesla T4']
+cpu_count          4
+torch_threads      2
+kaggle_run_type    Interactive
+
+# --- pinned checkout (cell [checkout]) ---
+REF     00f43dc76da5c08e41d46c572ea21f7736726c9e
+HEAD    00f43dc76da5c08e41d46c572ea21f7736726c9e
+subject Add Kaggle CUDA launcher and fixed-batch smoke validation
+
+# --- tests (cell [tests], last line) ---
+tests: 121 passed, 380 warnings in 39.36s
+
+# --- CUDA runs (cell [full-cuda]) ---
+device: requested cuda, resolved cuda; run directory: /kaggle/working/pinn-advection-diffusion-runs/kaggle_20261003T201630Z_cuda_00f43dc/full_cuda
+A seed=42  cuda rel_L2=5.988e-03 value_rms=3.67e-03 deriv_rms=1.03e-01 train=140.7s step=9.34ms
+B seed=42  cuda rel_L2=3.045e-03 value_rms=3.23e-03 deriv_rms=5.61e-03 train=179.0s step=11.89ms
+A seed=0   cuda rel_L2=5.446e-03 value_rms=4.73e-03 deriv_rms=1.47e-01 train=140.7s step=9.35ms
+B seed=0   cuda rel_L2=2.706e-03 value_rms=3.29e-03 deriv_rms=5.03e-03 train=178.3s step=11.83ms
+A seed=1   cuda rel_L2=5.792e-03 value_rms=2.70e-03 deriv_rms=1.54e-01 train=141.6s step=9.41ms
+B seed=1   cuda rel_L2=1.341e-02 value_rms=5.13e-03 deriv_rms=1.94e-02 train=178.9s step=11.87ms
+A seed=2   cuda rel_L2=6.192e-03 value_rms=4.55e-03 deriv_rms=1.71e-01 train=141.0s step=9.36ms
+B seed=2   cuda rel_L2=4.913e-03 value_rms=4.07e-03 deriv_rms=5.06e-03 train=178.5s step=11.86ms
+A seed=3   cuda rel_L2=4.925e-03 value_rms=2.91e-03 deriv_rms=7.86e-02 train=141.2s step=9.38ms
+B seed=3   cuda rel_L2=6.319e-03 value_rms=4.00e-03 deriv_rms=6.72e-03 train=179.9s step=11.96ms
+
+# --- CPU reference (cell [full-cpu]) ---
+device: requested cpu, resolved cpu; run directory: /kaggle/working/pinn-advection-diffusion-runs/kaggle_20261003T201630Z_cuda_00f43dc/cpu_reference
+A seed=42  cpu rel_L2=4.988e-03 value_rms=2.97e-03 deriv_rms=1.00e-01 train=268.1s step=17.78ms
+
+# --- comparison (cell [full-compare], complete) ---
+relative L2 error of u, 300 x 150 grid, 15 000 iterations
+form seed  historical CPU         CUDA  CUDA - hist
+A       0    5.523044e-03 5.445860e-03   -7.718e-05
+A       1    6.086912e-03 5.791511e-03   -2.954e-04
+A       2    6.157305e-03 6.192085e-03   +3.478e-05
+A       3    5.283528e-03 4.925108e-03   -3.584e-04
+A      42    5.140215e-03 5.987590e-03   +8.474e-04
+B       0    4.021700e-03 2.706300e-03   -1.315e-03
+B       1    1.283633e-02 1.340815e-02   +5.718e-04
+B       2    6.423168e-03 4.913413e-03   -1.510e-03
+B       3    8.204207e-03 6.319353e-03   -1.885e-03
+B      42    2.326539e-03 3.045180e-03   +7.186e-04
+
+A: historical CPU 5.638e-03 +/- 4.631e-04 (range 5.140e-03 to 6.157e-03)
+   CUDA           5.668e-03 +/- 4.983e-04 (range 4.925e-03 to 6.192e-03)
+B: historical CPU 6.762e-03 +/- 4.070e-03 (range 2.327e-03 to 1.284e-02)
+   CUDA           6.078e-03 +/- 4.351e-03 (range 2.706e-03 to 1.341e-02)
+
+Headline configuration (formulation A, seed 42, 15 000 iterations):
+   historical CPU (committed) 5.1402146266e-03
+   CPU, this session          4.9881718289e-03
+   CUDA, this session         5.9875903829e-03
+
+Timing in this session, formulation A, seed 42 (one run each; not comparable with other machines):
+   CPU  train wall 268.1 s | median step 17.78 ms | evaluation 0.272 s | inference 12.055 ms
+   CUDA train wall 140.7 s | median step 9.34 ms | evaluation 0.018 s | inference 2.447 ms
+   CPU / CUDA train wall time: 1.91  (a value near or below 1 means no speed advantage at this workload size)
+
+CUDA training: peak allocated 41.3 MiB, peak reserved 278.0 MiB (maximum over the ten runs)
+CUDA evaluation: peak allocated 237.7 MiB, peak reserved 278.0 MiB (maximum over the ten runs)
+
+# --- completion (cell [full-package], last line) ---
+KAGGLE CUDA FULL EXPERIMENT COMPLETE.

@@ -1,0 +1,283 @@
+{
+ "note": "Source and SHA-256 of every file of this directory. A verbatim copy is byte-identical to the member of the source archive.",
+ "source_archives": {
+  "kaggle-wrapper": {
+   "file": "pinn-advection-diffusion-kaggle_20261005T105331Z_cuda_00f43dc.zip",
+   "sha256": "a98f93df468a2cd5818b8decacd4bbbbe545f89555db498630960bc8986c8a93"
+  },
+  "kaggle-full": {
+   "file": "pinn-advection-diffusion-kaggle_20261005T105331Z_cuda_00f43dc.zip",
+   "sha256": "aea6261810c88655b959043eea4f0ab14eb3b2f169d7340caf29d8df4861a7f8"
+  },
+  "kaggle-smoke-only": {
+   "file": "pinn-advection-diffusion-kaggle_20261005T103550Z_cuda_00f43dc.zip",
+   "sha256": "015a6728f4f62d93a72153f23e523c7811ce61a8684f39b11bc5d08f64565914"
+  },
+  "seed42-repro": {
+   "file": "pinn-advection-diffusion-seed42-repro-T4-20261005T173731Z.zip",
+   "sha256": "741514d64085b137934838e03d475b2ea9249508b25e5b00eb04f7560dc93506"
+  },
+  "seedorder-repro": {
+   "file": "pinn-advection-diffusion-seedorder-repro-T4-20261005T185539Z.zip",
+   "sha256": "120465ae7caac2d4780f4327c162a3d1edb00d7a04673de701b89fe1972d082f"
+  },
+  "notebook-3-october": {
+   "file": "notebook0ec6b1e907.ipynb",
+   "sha256": "6b1f919d88556e0e207c0433718f110ef4e07d7641dfa4a17300b758080ab353"
+  }
+ },
+ "files": {
+  "README.md": {
+   "sha256": "f8657c79128f120d39020ed75b7ef8e333b764377694091ac108fad2cfdaf4c8",
+   "bytes": 9346,
+   "kind": "documentation",
+   "source": "none",
+   "path_or_derivation": "describes this directory"
+  },
+  "archive_listings.json": {
+   "sha256": "85aa3e6538ba2ef344765aa97836ef99dd9b891d21bad01cb2d30dd60c090be7",
+   "bytes": 15164,
+   "kind": "derived",
+   "source": "kaggle-wrapper, kaggle-full, kaggle-smoke-only, seed42-repro, seedorder-repro",
+   "path_or_derivation": "the zip directory of each archive"
+  },
+  "checkpoints.json": {
+   "sha256": "f2cf13b5b9d630b53de93991bc3e41d61fa728ec161ad21a6aecea541ac42d8c",
+   "bytes": 12278,
+   "kind": "derived",
+   "source": "kaggle-full, seed42-repro, seedorder-repro",
+   "path_or_derivation": "every *.pt checkpoint (hashed and compared; not copied)"
+  },
+  "kaggle_2026-10-03_notebook_output.txt": {
+   "sha256": "5778320ec86edc31522c370acb1d3b91bdd4515785d0e6f8ad2c0ffe990e4927",
+   "bytes": 4556,
+   "kind": "verbatim excerpt of printed cell outputs",
+   "source": "notebook-3-october",
+   "path_or_derivation": "stream outputs of cells [environment], [checkout], [tests], [full-cuda], [full-cpu], [full-compare], [full-package]"
+  },
+  "kaggle_2026-10-05_full/cpu_reference/ab_results.csv": {
+   "sha256": "c2b2d4e945da6bf52d93735addc7deb6c6568998f101dd0598bd11866a4b6db4",
+   "bytes": 611,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/ab_results.csv"
+  },
+  "kaggle_2026-10-05_full/cpu_reference/ab_results.json": {
+   "sha256": "f968cd8e8afd3e48b5434f8b3d0502e7b488a9485d1521253b970458466cc6af",
+   "bytes": 13150,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/ab_results.json"
+  },
+  "kaggle_2026-10-05_full/environment_after_install.json": {
+   "sha256": "f04f7bc172f39be2df71a1f007783c939cc5a7ac43919e58fd7e1f08cf51eb2c",
+   "bytes": 145,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/environment_after_install.json"
+  },
+  "kaggle_2026-10-05_full/environment_before_install.json": {
+   "sha256": "2872c4e43c4b1f9eafd18a5535824e9b868935c86cbc0273fc35f0e0b4ad7a36",
+   "bytes": 313,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/environment_before_install.json"
+  },
+  "kaggle_2026-10-05_full/full_cuda/ab_results.csv": {
+   "sha256": "1a5637ec2913323316dc056870e073a2a467310bf08e0713d6abdec1a0f14390",
+   "bytes": 3220,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/ab_results.csv"
+  },
+  "kaggle_2026-10-05_full/full_cuda/ab_results.json": {
+   "sha256": "e39a8b453050c6edadc9b0df60fd609eab99b4226049afb02c2665ef6e18efde",
+   "bytes": 93215,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/ab_results.json"
+  },
+  "kaggle_2026-10-05_full/full_cuda/comparison.json": {
+   "sha256": "5e6a10831d958e59ed10fd4d61dd5895b81d0e74e4fe68f728b1e2ccd01f4ee5",
+   "bytes": 6448,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/comparison.json"
+  },
+  "kaggle_2026-10-05_full/git_status.txt": {
+   "sha256": "b8283d4968e6a41ba8caaab89fc5e2441bffda580075070d9175fd6f49a6dc27",
+   "bytes": 204,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/git_status.txt"
+  },
+  "kaggle_2026-10-05_full/nvidia_smi.txt": {
+   "sha256": "1574623144b7d81862c54fccdcbe4646e7c6c3fb904696c3069d361e7f36597b",
+   "bytes": 2057,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/nvidia_smi.txt"
+  },
+  "kaggle_2026-10-05_full/pytest_log.txt": {
+   "sha256": "bb6a9a7fe2e161fea618679be33e07a26788bc02fc80a26985920c1b1be751f7",
+   "bytes": 5601,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/pytest_log.txt"
+  },
+  "kaggle_2026-10-05_full/run_metadata.json": {
+   "sha256": "502d21f2340a4443efc2a4ee63d3b445f165d0ec6034d80add233ab21c45cdd7",
+   "bytes": 1302,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/run_metadata.json"
+  },
+  "kaggle_2026-10-05_full/smoke_summary.json": {
+   "sha256": "50deba31844c7744c64bfe5ca683a9a4f3b466d33209966b7d10ce0bd6385b2d",
+   "bytes": 9390,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_01/smoke_summary.json"
+  },
+  "kaggle_2026-10-05_full/smoke_table.json": {
+   "sha256": "8de6146671a30f616b85accd5999e5ff4b8a0bbdb844d77ca6cc7e005e54766a",
+   "bytes": 3437,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_table.json"
+  },
+  "kaggle_2026-10-05_full/smoke_table.txt": {
+   "sha256": "e697f0040bb8489136c91750d004e3a3c4b4da0a78a3ee532b0b992f485dfd45",
+   "bytes": 4177,
+   "kind": "verbatim copy",
+   "source": "kaggle-full",
+   "path_or_derivation": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_table.txt"
+  },
+  "seed42_repro_2026-10-05/environment.json": {
+   "sha256": "de1a98cc50dea3cd86084e3c53cc1566c7985c67350f5b7a7332350b21ce7864",
+   "bytes": 1637,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/environment.json"
+  },
+  "seed42_repro_2026-10-05/git_status.txt": {
+   "sha256": "48443d781b87cc9c0247f78cb5938dcb495a99d8e6b86e442f161ee60d133c8f",
+   "bytes": 138,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/git_status.txt"
+  },
+  "seed42_repro_2026-10-05/nvidia_smi.txt": {
+   "sha256": "37f45340c4ff93fa7982310bdd2937b4557d6bcb5e4307f0157d2421772dd0f2",
+   "bytes": 2253,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/nvidia_smi.txt"
+  },
+  "seed42_repro_2026-10-05/rep1/ab_results.csv": {
+   "sha256": "538192756ac549d48e8fcb9d9d2d94966551124d92201941d69a269642d8ab74",
+   "bytes": 908,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/rep1/ab_results.csv"
+  },
+  "seed42_repro_2026-10-05/rep1/ab_results.json": {
+   "sha256": "696b030e87d360245a12d2b52c669bea57a0a6494230e6ffdddfba68044d3ef4",
+   "bytes": 24891,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/rep1/ab_results.json"
+  },
+  "seed42_repro_2026-10-05/rep2/ab_results.csv": {
+   "sha256": "33e70924c9e7740e23358a3f59c6b328b8b7c81d731f70db65c56377bdb61114",
+   "bytes": 908,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/rep2/ab_results.csv"
+  },
+  "seed42_repro_2026-10-05/rep2/ab_results.json": {
+   "sha256": "8db28b8f47f8322e9a786e4f9a701497e926167b34f5336b4b71ca5c1f33605f",
+   "bytes": 24951,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/rep2/ab_results.json"
+  },
+  "seed42_repro_2026-10-05/repro_summary.json": {
+   "sha256": "83371899c9d834c573d75741768c324570c66839fe5ba44979d18f2882edebc2",
+   "bytes": 23584,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/repro_summary.json"
+  },
+  "seed42_repro_2026-10-05/rng_state_log.json": {
+   "sha256": "1e0fcfdd6354e3c4a4f7b74b3da08d713e339d2cb927251232909338e733bdee",
+   "bytes": 582,
+   "kind": "verbatim copy",
+   "source": "seed42-repro",
+   "path_or_derivation": "seed42-repro_20261005T173731Z/rng_state_log.json"
+  },
+  "seedorder_repro_2026-10-05/environment.json": {
+   "sha256": "02d9409593555d7023d7245f35f87da7810142b1e31e5d04603502a9e4522a31",
+   "bytes": 1638,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/environment.json"
+  },
+  "seedorder_repro_2026-10-05/git_status.txt": {
+   "sha256": "48443d781b87cc9c0247f78cb5938dcb495a99d8e6b86e442f161ee60d133c8f",
+   "bytes": 138,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/git_status.txt"
+  },
+  "seedorder_repro_2026-10-05/nvidia_smi.txt": {
+   "sha256": "d449580d1cc6338d12ef0a97a709cba54d42dc4db01c06c21c32e1847839174e",
+   "bytes": 2253,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/nvidia_smi.txt"
+  },
+  "seedorder_repro_2026-10-05/repro_summary.json": {
+   "sha256": "91da30b0dfd6c5f4f841efe96cc2c763f53bcb97f1cf615f267b655fad0a5358",
+   "bytes": 25711,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/repro_summary.json"
+  },
+  "seedorder_repro_2026-10-05/rng_state_log.json": {
+   "sha256": "94f1ddedd5dc5e67d9ff7129e5875ec6469f19412f9236e1058e53c0c64e1c9c",
+   "bytes": 381,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/rng_state_log.json"
+  },
+  "seedorder_repro_2026-10-05/seeds_0_42/ab_results.csv": {
+   "sha256": "12760d526d4e328a0ec2f4cdf8e1a5f1a732c260236727e52166104b69d7187d",
+   "bytes": 1486,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/seeds_0_42/ab_results.csv"
+  },
+  "seedorder_repro_2026-10-05/seeds_0_42/ab_results.json": {
+   "sha256": "248f4ae3ebbe11cdd8c21a1c29d8516830459a34faa7da03cda30cc0b30d082e",
+   "bytes": 42441,
+   "kind": "verbatim copy",
+   "source": "seedorder-repro",
+   "path_or_derivation": "seedorder-repro_20261005T185539Z/seeds_0_42/ab_results.json"
+  },
+  "summarize.py": {
+   "sha256": "4295eafac31f4ee51fe97e6b71198b9d26d004d79c1b9e78bd82016ffbdd2a05",
+   "bytes": 20932,
+   "kind": "script",
+   "source": "none",
+   "path_or_derivation": "recomputes summary.json and the tables of REMOTE_GPU.md"
+  },
+  "summary.json": {
+   "sha256": "4e45fd4c2f697e23212d67ed1ed5146f3c8efbe4bd79081abb6a7076bd6a8b28",
+   "bytes": 38324,
+   "kind": "derived",
+   "source": "files of this directory and results/ab_results.json",
+   "path_or_derivation": "written by `python cuda_results/summarize.py --write`"
+  }
+ }
+}

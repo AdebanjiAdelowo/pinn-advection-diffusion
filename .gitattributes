@@ -1,0 +1,5 @@
+# Verbatim copies of files from the CUDA source archives: keep every byte (their SHA-256 is in
+# cuda_results/MANIFEST.sha256), so no line-ending conversion and no whitespace checks.
+cuda_results/kaggle_2026-10-05_full/** -text -whitespace
+cuda_results/seed42_repro_2026-10-05/** -text -whitespace
+cuda_results/seedorder_repro_2026-10-05/** -text -whitespace

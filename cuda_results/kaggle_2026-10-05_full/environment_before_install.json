@@ -1,0 +1,16 @@
+{
+ "python": "3.13.15",
+ "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+ "torch": "2.11.0+cu128",
+ "torch_cuda": "12.8",
+ "cudnn": 91900,
+ "cuda_available": true,
+ "cuda_device_count": 2,
+ "gpu_names": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "cpu_count": 4,
+ "torch_threads": 2,
+ "kaggle_run_type": "Interactive"
+}

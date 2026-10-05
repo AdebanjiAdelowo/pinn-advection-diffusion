@@ -1,0 +1,48 @@
+{
+ "started_utc": "20261005T185539Z",
+ "fresh_process_evidence": {
+  "pid": 49,
+  "repo_modules_already_imported": [],
+  "torch_already_imported": false,
+  "ipython_execution_count": 1,
+  "cuda_initialized_before_this_cell": false,
+  "process_age_s_at_start": 11.0
+ },
+ "python": "3.13.15",
+ "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+ "torch": "2.11.0+cu128",
+ "torch_cuda": "12.8",
+ "cudnn": 91900,
+ "cuda_device_count": 2,
+ "gpu_names": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "current_device": 0,
+ "driver": "name, driver_version, memory.total [MiB], uuid\nTesla T4, 580.178.04, 15360 MiB, GPU-6dc4a4b6-696c-cd61-ebfb-930459411586\nTesla T4, 580.178.04, 15360 MiB, GPU-721a3e61-0dde-9e00-621a-ab3aefa0a6a7\n",
+ "cpu_count": 4,
+ "torch_threads": 2,
+ "backend_settings": {
+  "deterministic_algorithms": false,
+  "deterministic_algorithms_warn_only": false,
+  "cudnn_enabled": true,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "cudnn_allow_tf32": true,
+  "cuda_matmul_allow_tf32": false,
+  "float32_matmul_precision": "highest",
+  "default_dtype": "torch.float32",
+  "env_CUBLAS_WORKSPACE_CONFIG": null,
+  "env_PYTHONHASHSEED": null,
+  "env_CUDA_VISIBLE_DEVICES": null,
+  "env_CUDA_LAUNCH_BLOCKING": null
+ },
+ "rng_state_sha256_initial": {
+  "cpu": "c6e7846e54ad6535ed426f6220131ab4b09d555ff5d305de4c181f3fd7637b7b",
+  "cuda": "7c1837fb4918bae10b90555942150ad474558ae3ad41a1c8a068125c209cc38e"
+ },
+ "requested_ref": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+ "resolved_head": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+ "subject": "Add Kaggle CUDA launcher and fixed-batch smoke validation",
+ "tree_clean": true
+}

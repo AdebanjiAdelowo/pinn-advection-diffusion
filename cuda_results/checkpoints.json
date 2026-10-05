@@ -1,0 +1,315 @@
+{
+ "note": "Hashes and pairwise comparisons of the trained networks in the source archives. The checkpoint files are not committed. state_sha256 is the SHA-256 over, for each tensor in sorted key order: key, dtype, shape, raw bytes. bitwise_equal compares the tensors directly; no tolerance is used.",
+ "checkpoints": {
+  "canonical/A_seed0": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed0.pt",
+   "file_sha256": "a90283ad948fea898299d995115a0bb78d7231a774667ec57d8f7f31efc757dd",
+   "bytes": 54277,
+   "state_sha256": "1a9e723c38fc5ad871714354d790d37ec06b28d1aa54c1c839859131cce72168",
+   "parameters": 12737
+  },
+  "canonical/A_seed1": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed1.pt",
+   "file_sha256": "469209315f20c9e31f5ee4ca2ad5e07aef57c6394d397b6657e9a6b8e41ac238",
+   "bytes": 54277,
+   "state_sha256": "76d1887c3064c193a260873f7be09ba17f793bce46b2110fb97143c60fa3e7ce",
+   "parameters": 12737
+  },
+  "canonical/A_seed2": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed2.pt",
+   "file_sha256": "e3ba848f0624de66e50a46fe0e467a5ddf81a2af1aedc5727c457ac11b2bc96e",
+   "bytes": 54277,
+   "state_sha256": "fa027df9f05cdafa243323abf2079cd4e3cab19cfac8623a5baa01dbbaa383c6",
+   "parameters": 12737
+  },
+  "canonical/A_seed3": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed3.pt",
+   "file_sha256": "04954b2d4fece8374661677846b1505ea7e13e9b69eb211ae9ee929a345dd2f3",
+   "bytes": 54277,
+   "state_sha256": "6992f1b29e9fb930d5b4dc0669e3d6b3fc12cecb52476170e624d3f541294152",
+   "parameters": 12737
+  },
+  "canonical/A_seed42": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed42.pt",
+   "file_sha256": "4926a4a8b42092d757d64e00922e12f44b4013775ced20316b991d3fc1298696",
+   "bytes": 54869,
+   "state_sha256": "ef168e70f063468eaa342e588028e7c10f499a87802649fd157a094bece9d24c",
+   "parameters": 12737
+  },
+  "canonical/B_seed0": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed0.pt",
+   "file_sha256": "e0c9a3c661c1afb8aaebc5dc26d9fb44a02fb4be5469ab0768d29d6a684333eb",
+   "bytes": 54277,
+   "state_sha256": "6da398dd5c31e549bc277c16495a8084a204e2ad3691307e5fc0b2e871a2ff93",
+   "parameters": 12737
+  },
+  "canonical/B_seed1": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed1.pt",
+   "file_sha256": "a7bb064ea18316398bf470bd42bc71e8da99b92dcf22ae6da6eaf7b55df5ee1f",
+   "bytes": 54277,
+   "state_sha256": "1f2a317921dbc799a006f635f7f6f74db587b32e20d3ddd6161228b63433dd5d",
+   "parameters": 12737
+  },
+  "canonical/B_seed2": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed2.pt",
+   "file_sha256": "99a1e40a93cd4d2d9e59a5be01341067f1143bc703315d8d93867fb05204c8e7",
+   "bytes": 54277,
+   "state_sha256": "adf95499d2861b64a6a71e1a0180fdf5f00302b64d6b124e6d602079795c6682",
+   "parameters": 12737
+  },
+  "canonical/B_seed3": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed3.pt",
+   "file_sha256": "9783b77b84b3f3ed949a59ac1962c627747c3e59bbd54da084571fce5efae66c",
+   "bytes": 54277,
+   "state_sha256": "9455fed70f9feb1d89ec826746644c1e793e64e91767d934fbcbd8d3e11881b9",
+   "parameters": 12737
+  },
+  "canonical/B_seed42": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed42.pt",
+   "file_sha256": "4123cf1a6a8cc314740c0bc871520dd3da8bbcd02f971971beea4f2b554e71e7",
+   "bytes": 54869,
+   "state_sha256": "21c6add99966bf51cb7f7f48081e09fc87bfda141bbbe09f1c4ba657fcf8b6d9",
+   "parameters": 12737
+  },
+  "cpu_reference/A_seed42": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/checkpoints/A_seed42.pt",
+   "file_sha256": "b3c43beb205b6f96b171e593b8ce40a5801c1ac2dc95c7bf146497b2d6ba9cc4",
+   "bytes": 54869,
+   "state_sha256": "77b26f53e94dde8a02f4ad2502645d10a6b3b1c09c7d85debce6073bd963fff9",
+   "parameters": 12737
+  },
+  "smoke/A_seed42": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_01/checkpoints/A_seed42.pt",
+   "file_sha256": "8fe9397eb009bb129c3d86c145acd3aa128eeb00b0b6b32b1c892949f6bbf4ff",
+   "bytes": 54869,
+   "state_sha256": "31ce8d6753bb233a96e8b6c243d4b0dae7e22c07ab45e52b9ecfb73a4c76ae21",
+   "parameters": 12737
+  },
+  "smoke/B_seed42": {
+   "source_archive": "kaggle-full",
+   "path_in_archive": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_01/checkpoints/B_seed42.pt",
+   "file_sha256": "7fe486353d118bf9a64e74fe249d5c3a52ac71f2c6010b690e8b51064c39d03e",
+   "bytes": 54869,
+   "state_sha256": "dfb780b883742c59968fefe11b7897c4f0cee037d6b46047e09ec8f1b960e8fd",
+   "parameters": 12737
+  },
+  "seed42_repro/rep1/A_seed42": {
+   "source_archive": "seed42-repro",
+   "path_in_archive": "seed42-repro_20261005T173731Z/rep1/checkpoints/A_seed42.pt",
+   "file_sha256": "bdce7acb6bfd6ca9ee48a9674281c418022afe92792d5b913b680a4f0ba7c3bc",
+   "bytes": 54869,
+   "state_sha256": "38e1b0deff19c0f34a8106f2e17a18d39617c352f49a6a11539408020e5fff0a",
+   "parameters": 12737
+  },
+  "seed42_repro/rep1/B_seed42": {
+   "source_archive": "seed42-repro",
+   "path_in_archive": "seed42-repro_20261005T173731Z/rep1/checkpoints/B_seed42.pt",
+   "file_sha256": "680f8c08820cb5447443e7262db96e5a153cb0faa9def7e78ca9f5adeb61a677",
+   "bytes": 54869,
+   "state_sha256": "541670afa75934385f978a5ff2f32dfd25f7835483037aa5a5e520b85404f338",
+   "parameters": 12737
+  },
+  "seed42_repro/rep2/A_seed42": {
+   "source_archive": "seed42-repro",
+   "path_in_archive": "seed42-repro_20261005T173731Z/rep2/checkpoints/A_seed42.pt",
+   "file_sha256": "4926a4a8b42092d757d64e00922e12f44b4013775ced20316b991d3fc1298696",
+   "bytes": 54869,
+   "state_sha256": "ef168e70f063468eaa342e588028e7c10f499a87802649fd157a094bece9d24c",
+   "parameters": 12737
+  },
+  "seed42_repro/rep2/B_seed42": {
+   "source_archive": "seed42-repro",
+   "path_in_archive": "seed42-repro_20261005T173731Z/rep2/checkpoints/B_seed42.pt",
+   "file_sha256": "4123cf1a6a8cc314740c0bc871520dd3da8bbcd02f971971beea4f2b554e71e7",
+   "bytes": 54869,
+   "state_sha256": "21c6add99966bf51cb7f7f48081e09fc87bfda141bbbe09f1c4ba657fcf8b6d9",
+   "parameters": 12737
+  },
+  "seedorder_repro/A_seed0": {
+   "source_archive": "seedorder-repro",
+   "path_in_archive": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/A_seed0.pt",
+   "file_sha256": "63783824815a436fb05ee7cc3d5be5f9a44cfe65ad2f1a517027250a1d97d5c8",
+   "bytes": 54277,
+   "state_sha256": "c19b29fc21e4e3d8eb8c3c24e480baa454492116f5f6b0288b409619d3f512fe",
+   "parameters": 12737
+  },
+  "seedorder_repro/A_seed42": {
+   "source_archive": "seedorder-repro",
+   "path_in_archive": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/A_seed42.pt",
+   "file_sha256": "4926a4a8b42092d757d64e00922e12f44b4013775ced20316b991d3fc1298696",
+   "bytes": 54869,
+   "state_sha256": "ef168e70f063468eaa342e588028e7c10f499a87802649fd157a094bece9d24c",
+   "parameters": 12737
+  },
+  "seedorder_repro/B_seed0": {
+   "source_archive": "seedorder-repro",
+   "path_in_archive": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/B_seed0.pt",
+   "file_sha256": "c677bf8180dd7ba2640e774779101e7631c7cea7e08e73b6ad25c856ceca4c25",
+   "bytes": 54277,
+   "state_sha256": "4bc46d18329f7ef24e7c07590aec0b94d156ef454ea6ebce63620413bc709fac",
+   "parameters": 12737
+  },
+  "seedorder_repro/B_seed42": {
+   "source_archive": "seedorder-repro",
+   "path_in_archive": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/B_seed42.pt",
+   "file_sha256": "4123cf1a6a8cc314740c0bc871520dd3da8bbcd02f971971beea4f2b554e71e7",
+   "bytes": 54869,
+   "state_sha256": "21c6add99966bf51cb7f7f48081e09fc87bfda141bbbe09f1c4ba657fcf8b6d9",
+   "parameters": 12737
+  }
+ },
+ "comparisons": [
+  {
+   "a": "seed42_repro/rep1/A_seed42",
+   "b": "seed42_repro/rep2/A_seed42",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12737,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.003373265266418457,
+   "max_relative_difference": 1.3421921563711794
+  },
+  {
+   "a": "seed42_repro/rep1/B_seed42",
+   "b": "seed42_repro/rep2/B_seed42",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12736,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.004027754068374634,
+   "max_relative_difference": 1.9474223768027445
+  },
+  {
+   "a": "seed42_repro/rep1/A_seed42",
+   "b": "canonical/A_seed42",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12737,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.003373265266418457,
+   "max_relative_difference": 1.3421921563711794
+  },
+  {
+   "a": "seed42_repro/rep1/B_seed42",
+   "b": "canonical/B_seed42",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12736,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.004027754068374634,
+   "max_relative_difference": 1.9474223768027445
+  },
+  {
+   "a": "seed42_repro/rep2/A_seed42",
+   "b": "canonical/A_seed42",
+   "bitwise_equal": true,
+   "file_sha256_equal": true,
+   "parameters_differing": 0,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0,
+   "max_relative_difference": 0.0
+  },
+  {
+   "a": "seed42_repro/rep2/B_seed42",
+   "b": "canonical/B_seed42",
+   "bitwise_equal": true,
+   "file_sha256_equal": true,
+   "parameters_differing": 0,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0,
+   "max_relative_difference": 0.0
+  },
+  {
+   "a": "seedorder_repro/A_seed0",
+   "b": "canonical/A_seed0",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12737,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0018034186214208603,
+   "max_relative_difference": 1.6910499993661625
+  },
+  {
+   "a": "seedorder_repro/B_seed0",
+   "b": "canonical/B_seed0",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12737,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.010267838835716248,
+   "max_relative_difference": 1.9596208305531366
+  },
+  {
+   "a": "seedorder_repro/A_seed42",
+   "b": "canonical/A_seed42",
+   "bitwise_equal": true,
+   "file_sha256_equal": true,
+   "parameters_differing": 0,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0,
+   "max_relative_difference": 0.0
+  },
+  {
+   "a": "seedorder_repro/B_seed42",
+   "b": "canonical/B_seed42",
+   "bitwise_equal": true,
+   "file_sha256_equal": true,
+   "parameters_differing": 0,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0,
+   "max_relative_difference": 0.0
+  },
+  {
+   "a": "seedorder_repro/A_seed42",
+   "b": "seed42_repro/rep1/A_seed42",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12737,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.003373265266418457,
+   "max_relative_difference": 1.3421921563711794
+  },
+  {
+   "a": "seedorder_repro/B_seed42",
+   "b": "seed42_repro/rep1/B_seed42",
+   "bitwise_equal": false,
+   "file_sha256_equal": false,
+   "parameters_differing": 12736,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.004027754068374634,
+   "max_relative_difference": 1.9474223768027445
+  },
+  {
+   "a": "seedorder_repro/A_seed42",
+   "b": "seed42_repro/rep2/A_seed42",
+   "bitwise_equal": true,
+   "file_sha256_equal": true,
+   "parameters_differing": 0,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0,
+   "max_relative_difference": 0.0
+  },
+  {
+   "a": "seedorder_repro/B_seed42",
+   "b": "seed42_repro/rep2/B_seed42",
+   "bitwise_equal": true,
+   "file_sha256_equal": true,
+   "parameters_differing": 0,
+   "parameters_total": 12737,
+   "max_absolute_difference": 0.0,
+   "max_relative_difference": 0.0
+  }
+ ]
+}

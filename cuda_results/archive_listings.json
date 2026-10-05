@@ -1,0 +1,537 @@
+{
+ "note": "Complete listing of every source archive: member name, size, modification time as stored in the archive (the Kaggle session clock, UTC) and CRC-32. It shows what each archive holds, including what is not committed here.",
+ "archives": {
+  "kaggle-wrapper": [
+   {
+    "name": "pinn-advection-diffusion-kaggle_20261005T103550Z_cuda_00f43dc.zip",
+    "bytes": 107303,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "e1940805"
+   },
+   {
+    "name": "pinn-advection-diffusion-kaggle_20261005T105331Z_cuda_00f43dc.zip",
+    "bytes": 1314633,
+    "modified": "2026-10-05T11:31:26",
+    "crc32": "86845f4f"
+   }
+  ],
+  "kaggle-full": [
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/environment_before_install.json",
+    "bytes": 313,
+    "modified": "2026-10-05T10:53:30",
+    "crc32": "9a690e89"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/git_status.txt",
+    "bytes": 204,
+    "modified": "2026-10-05T11:31:26",
+    "crc32": "6c82ddc5"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/pytest_log.txt",
+    "bytes": 5601,
+    "modified": "2026-10-05T10:54:22",
+    "crc32": "5dab5db0"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_table.txt",
+    "bytes": 4177,
+    "modified": "2026-10-05T10:54:28",
+    "crc32": "961906e4"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/environment_after_install.json",
+    "bytes": 145,
+    "modified": "2026-10-05T10:53:34",
+    "crc32": "00b92e0a"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_table.json",
+    "bytes": 3437,
+    "modified": "2026-10-05T10:54:28",
+    "crc32": "1d59f3a8"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/run_metadata.json",
+    "bytes": 1302,
+    "modified": "2026-10-05T11:31:26",
+    "crc32": "2e5fc7bb"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/nvidia_smi.txt",
+    "bytes": 2057,
+    "modified": "2026-10-05T10:53:30",
+    "crc32": "2f93ff52"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/ab_results.csv",
+    "bytes": 611,
+    "modified": "2026-10-05T11:31:24",
+    "crc32": "b15e3a26"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/ab_results.json",
+    "bytes": 13150,
+    "modified": "2026-10-05T11:31:24",
+    "crc32": "0ce069c2"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T11:31:22",
+    "crc32": "f0a75798"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/cpu_reference/runs/A_seed42.json",
+    "bytes": 7419,
+    "modified": "2026-10-05T11:31:24",
+    "crc32": "fcbe089d"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_01/smoke_summary.json",
+    "bytes": 9390,
+    "modified": "2026-10-05T10:54:28",
+    "crc32": "4b1ccfdf"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_01/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T10:54:24",
+    "crc32": "7a92acfa"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/smoke_01/checkpoints/B_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T10:54:28",
+    "crc32": "bc16aad6"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/comparison.json",
+    "bytes": 6448,
+    "modified": "2026-10-05T11:31:24",
+    "crc32": "897e947c"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/ab_results.csv",
+    "bytes": 3220,
+    "modified": "2026-10-05T11:25:42",
+    "crc32": "529f19f5"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/ab_results.json",
+    "bytes": 93215,
+    "modified": "2026-10-05T11:25:42",
+    "crc32": "25e9122a"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed0.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:06:58",
+    "crc32": "c2f04ccd"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed3.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:25:42",
+    "crc32": "19f3b267"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed3.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:22:12",
+    "crc32": "83e6702f"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed2.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:15:56",
+    "crc32": "0f703e08"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed0.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:03:30",
+    "crc32": "4764c920"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed2.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:19:24",
+    "crc32": "9e06e475"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed1.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:09:44",
+    "crc32": "049c33ea"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T10:57:16",
+    "crc32": "b945e1a8"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T11:00:44",
+    "crc32": "84e9e1ab"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/checkpoints/B_seed1.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T11:13:12",
+    "crc32": "8829e3e4"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/figures/loss_curves.png",
+    "bytes": 191839,
+    "modified": "2026-10-05T11:31:26",
+    "crc32": "6aaf4e14"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/figures/periodicity_mismatch.png",
+    "bytes": 112133,
+    "modified": "2026-10-05T11:31:24",
+    "crc32": "390c3545"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/figures/ab_seeds.png",
+    "bytes": 57499,
+    "modified": "2026-10-05T11:31:24",
+    "crc32": "6872e035"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/figures/pinn_result_value_derivative.png",
+    "bytes": 275036,
+    "modified": "2026-10-05T11:31:26",
+    "crc32": "a17816cd"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/B_seed3.json",
+    "bytes": 8068,
+    "modified": "2026-10-05T11:25:42",
+    "crc32": "977e1bf5"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/B_seed1.json",
+    "bytes": 8039,
+    "modified": "2026-10-05T11:13:12",
+    "crc32": "9fddccb9"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/B_seed0.json",
+    "bytes": 8097,
+    "modified": "2026-10-05T11:07:00",
+    "crc32": "dbdc4158"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/B_seed42.json",
+    "bytes": 8084,
+    "modified": "2026-10-05T11:00:46",
+    "crc32": "5a7f6e6d"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/A_seed0.json",
+    "bytes": 7524,
+    "modified": "2026-10-05T11:03:30",
+    "crc32": "e02b1d78"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/A_seed42.json",
+    "bytes": 7542,
+    "modified": "2026-10-05T10:57:16",
+    "crc32": "1e44b834"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/A_seed2.json",
+    "bytes": 7521,
+    "modified": "2026-10-05T11:15:56",
+    "crc32": "07ba419a"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/B_seed2.json",
+    "bytes": 8063,
+    "modified": "2026-10-05T11:19:24",
+    "crc32": "9a65d4da"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/A_seed3.json",
+    "bytes": 7528,
+    "modified": "2026-10-05T11:22:12",
+    "crc32": "e0ba8d57"
+   },
+   {
+    "name": "kaggle_20261005T105331Z_cuda_00f43dc/full_cuda/runs/A_seed1.json",
+    "bytes": 7523,
+    "modified": "2026-10-05T11:09:44",
+    "crc32": "0dcff7aa"
+   }
+  ],
+  "kaggle-smoke-only": [
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/environment_before_install.json",
+    "bytes": 313,
+    "modified": "2026-10-05T10:35:58",
+    "crc32": "9a690e89"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/git_status.txt",
+    "bytes": 204,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "6c82ddc5"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/pytest_log.txt",
+    "bytes": 5601,
+    "modified": "2026-10-05T10:36:52",
+    "crc32": "e1f914a8"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/smoke_table.txt",
+    "bytes": 4177,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "6e71f3a9"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/environment_after_install.json",
+    "bytes": 145,
+    "modified": "2026-10-05T10:36:04",
+    "crc32": "00b92e0a"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/smoke_table.json",
+    "bytes": 3433,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "b9298985"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/run_metadata.json",
+    "bytes": 1302,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "8071498e"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/nvidia_smi.txt",
+    "bytes": 2057,
+    "modified": "2026-10-05T10:35:58",
+    "crc32": "6953f790"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/smoke_01/smoke_summary.json",
+    "bytes": 9383,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "d20d8b9e"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/smoke_01/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T10:36:58",
+    "crc32": "3551ce1e"
+   },
+   {
+    "name": "kaggle_20261005T103550Z_cuda_00f43dc/smoke_01/checkpoints/B_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T10:37:02",
+    "crc32": "0a00529a"
+   }
+  ],
+  "seed42-repro": [
+   {
+    "name": "seed42-repro_20261005T173731Z/environment.json",
+    "bytes": 1637,
+    "modified": "2026-10-05T17:37:38",
+    "crc32": "ead3ff33"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/git_status.txt",
+    "bytes": 138,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "30ad52e8"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/nvidia_smi.txt",
+    "bytes": 2253,
+    "modified": "2026-10-05T17:37:38",
+    "crc32": "8d28963c"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/repro_summary.json",
+    "bytes": 23584,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "8d2af2c3"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rng_state_log.json",
+    "bytes": 582,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "08a943da"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep1/ab_results.json",
+    "bytes": 24891,
+    "modified": "2026-10-05T17:43:18",
+    "crc32": "162339b0"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep1/ab_results.csv",
+    "bytes": 908,
+    "modified": "2026-10-05T17:43:18",
+    "crc32": "c4c9a99b"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep1/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T17:40:10",
+    "crc32": "70c5e311"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep1/checkpoints/B_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T17:43:18",
+    "crc32": "c87cf18d"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep1/runs/B_seed42.json",
+    "bytes": 8085,
+    "modified": "2026-10-05T17:43:18",
+    "crc32": "ac06ec12"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep1/runs/A_seed42.json",
+    "bytes": 7523,
+    "modified": "2026-10-05T17:40:10",
+    "crc32": "1c715e44"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep2/ab_results.json",
+    "bytes": 24951,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "060e6171"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep2/ab_results.csv",
+    "bytes": 908,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "0f008f74"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep2/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T17:45:48",
+    "crc32": "b945e1a8"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep2/checkpoints/B_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "84e9e1ab"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep2/runs/B_seed42.json",
+    "bytes": 8086,
+    "modified": "2026-10-05T17:48:56",
+    "crc32": "ebe8bede"
+   },
+   {
+    "name": "seed42-repro_20261005T173731Z/rep2/runs/A_seed42.json",
+    "bytes": 7542,
+    "modified": "2026-10-05T17:45:48",
+    "crc32": "c3b852d8"
+   }
+  ],
+  "seedorder-repro": [
+   {
+    "name": "seedorder-repro_20261005T185539Z/git_status.txt",
+    "bytes": 138,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "30ad52e8"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/repro_summary.json",
+    "bytes": 25711,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "e3256e37"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/nvidia_smi.txt",
+    "bytes": 2253,
+    "modified": "2026-10-05T18:55:48",
+    "crc32": "3f35bba1"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/rng_state_log.json",
+    "bytes": 381,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "a35ee299"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/environment.json",
+    "bytes": 1638,
+    "modified": "2026-10-05T18:55:48",
+    "crc32": "65739520"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/ab_results.csv",
+    "bytes": 1486,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "cc6a4f6f"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/ab_results.json",
+    "bytes": 42441,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "543d42df"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/runs/B_seed0.json",
+    "bytes": 8088,
+    "modified": "2026-10-05T19:01:30",
+    "crc32": "76e9d9ec"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/runs/A_seed42.json",
+    "bytes": 7542,
+    "modified": "2026-10-05T19:04:00",
+    "crc32": "dd07e81c"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/runs/B_seed42.json",
+    "bytes": 8087,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "ec11688e"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/runs/A_seed0.json",
+    "bytes": 7516,
+    "modified": "2026-10-05T18:58:24",
+    "crc32": "5b93c106"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/B_seed0.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T19:01:30",
+    "crc32": "ce47b90a"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/A_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T19:04:00",
+    "crc32": "b945e1a8"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/B_seed42.pt",
+    "bytes": 54869,
+    "modified": "2026-10-05T19:07:10",
+    "crc32": "84e9e1ab"
+   },
+   {
+    "name": "seedorder-repro_20261005T185539Z/seeds_0_42/checkpoints/A_seed0.pt",
+    "bytes": 54277,
+    "modified": "2026-10-05T18:58:24",
+    "crc32": "1450a0ba"
+   }
+  ]
+ }
+}

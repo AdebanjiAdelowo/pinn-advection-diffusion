@@ -1,0 +1,25 @@
+{
+ "platform": "Kaggle",
+ "run_id": "kaggle_20261005T105331Z_cuda_00f43dc",
+ "repo": "https://github.com/AdebanjiAdelowo/pinn-advection-diffusion.git",
+ "requested_ref": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+ "resolved_head": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+ "head_equals_ref": true,
+ "tree_clean": true,
+ "subject": "Add Kaggle CUDA launcher and fixed-batch smoke validation",
+ "run_full": true,
+ "smoke_iterations": 200,
+ "smoke_dir": "smoke_01",
+ "gpu": "Tesla T4",
+ "tests": "121 passed, 380 warnings in 45.63s",
+ "packaged_utc": "2026-10-05T11:31:27Z",
+ "historical_sha256": {
+  "pinn_result.png": "dbe667f0695d639694e6bf46eee4c322712d9a79d3be97a137c2d1beb74294a1",
+  "results/ab_results.csv": "7f91693edf81619e876a06979ac869563d33878f55c3374eb0f6d1b9091a1b42",
+  "results/ab_results.json": "881361f724e8feb1afc84b6ed279771c27d9c119ed9b9c31f95b5df465d100b6",
+  "results/ab_results_30000epochs.csv": "0bd90a0cc8451bb26dc773a8821fbadd29d3c6d95e3d7f8baabfa54d9cb824b4",
+  "results/ab_results_30000epochs.json": "84e80f4d4e4877b201712c30e9fd360aad5378b7d4041affb13f6b620fa5851c",
+  "results/ab_seeds.png": "90e6cb1384dcff152ffb3541227f71ae60db7365942d447d4db9cadf38ff5bd2",
+  "results/periodicity_mismatch.png": "799aeae61e652c7424f6f43850cfe7dd1352df6b9ad823b8d035171f33c54597"
+ }
+}

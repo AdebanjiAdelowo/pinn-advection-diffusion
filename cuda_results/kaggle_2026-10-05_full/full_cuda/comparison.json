@@ -1,0 +1,231 @@
+{
+ "platform": "Kaggle",
+ "gpu": "Tesla T4",
+ "run_id": "kaggle_20261005T105331Z_cuda_00f43dc",
+ "ref": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+ "per_seed": [
+  {
+   "formulation": "A",
+   "seed": 0,
+   "historical_cpu": 0.005523044403932186,
+   "cuda": 0.005445859650237469
+  },
+  {
+   "formulation": "A",
+   "seed": 1,
+   "historical_cpu": 0.00608691203034395,
+   "cuda": 0.005791510842453412
+  },
+  {
+   "formulation": "A",
+   "seed": 2,
+   "historical_cpu": 0.006157305215745427,
+   "cuda": 0.006192085399579694
+  },
+  {
+   "formulation": "A",
+   "seed": 3,
+   "historical_cpu": 0.005283527581301129,
+   "cuda": 0.004925107876067102
+  },
+  {
+   "formulation": "A",
+   "seed": 42,
+   "historical_cpu": 0.005140214626590823,
+   "cuda": 0.005956950807337085
+  },
+  {
+   "formulation": "B",
+   "seed": 0,
+   "historical_cpu": 0.004021700102513793,
+   "cuda": 0.0027063004093902205
+  },
+  {
+   "formulation": "B",
+   "seed": 1,
+   "historical_cpu": 0.012836332047559344,
+   "cuda": 0.01340815002536085
+  },
+  {
+   "formulation": "B",
+   "seed": 2,
+   "historical_cpu": 0.006423167696541503,
+   "cuda": 0.00491341349971471
+  },
+  {
+   "formulation": "B",
+   "seed": 3,
+   "historical_cpu": 0.008204207273454384,
+   "cuda": 0.006319352682141256
+  },
+  {
+   "formulation": "B",
+   "seed": 42,
+   "historical_cpu": 0.0023265394423684256,
+   "cuda": 0.00218244970119758
+  }
+ ],
+ "distribution": {
+  "A": {
+   "historical_cpu": {
+    "mean": 0.005638200771582703,
+    "std": 0.0004631024398573812,
+    "min": 0.005140214626590823,
+    "max": 0.006157305215745427
+   },
+   "cuda": {
+    "mean": 0.005662302915134953,
+    "std": 0.0004935802270733873,
+    "min": 0.004925107876067102,
+    "max": 0.006192085399579694
+   }
+  },
+  "B": {
+   "historical_cpu": {
+    "mean": 0.00676238931248749,
+    "std": 0.0040704677895214165,
+    "min": 0.0023265394423684256,
+    "max": 0.012836332047559344
+   },
+   "cuda": {
+    "mean": 0.0059059332635609234,
+    "std": 0.004515009625654052,
+    "min": 0.00218244970119758,
+    "max": 0.01340815002536085
+   }
+  }
+ },
+ "headline_A_seed42": {
+  "historical_cpu": 0.005140214626590823,
+  "cpu_this_session": 0.004988171828909476,
+  "cuda_this_session": 0.005956950807337085
+ },
+ "timing_same_session_A_seed42": {
+  "cpu": {
+   "train_wall_s": 339.6345280679998,
+   "optimization_step": {
+    "block_steps": 50,
+    "warmup_steps_excluded": 100,
+    "blocks_timed": 298,
+    "steps_timed": 14899,
+    "median_step_s": 0.02253027369999927,
+    "min_step_s": 0.021061957960000655,
+    "max_step_s": 0.02482894650000162
+   },
+   "evaluation_s": 0.2954983039999206,
+   "inference": {
+    "grid": "300 x 150",
+    "points": 45000,
+    "warmup": 5,
+    "repeats": 30,
+    "median_s": 0.014532501500070794,
+    "min_s": 0.013967492999654496,
+    "max_s": 0.016278859000067314
+   }
+  },
+  "cuda": {
+   "train_wall_s": 166.95743565299995,
+   "optimization_step": {
+    "block_steps": 50,
+    "warmup_steps_excluded": 100,
+    "blocks_timed": 298,
+    "steps_timed": 14899,
+    "median_step_s": 0.011075425839997023,
+    "min_step_s": 0.01069244486000116,
+    "max_step_s": 0.012113607799997227
+   },
+   "evaluation_s": 0.015343536999807839,
+   "inference": {
+    "grid": "300 x 150",
+    "points": 45000,
+    "warmup": 5,
+    "repeats": 30,
+    "median_s": 0.0025075685000501835,
+    "min_s": 0.0024972129999696335,
+    "max_s": 0.0025269129998832796
+   }
+  }
+ },
+ "cuda_peak_memory": {
+  "training": {
+   "peak_allocated_bytes": 43466752,
+   "peak_reserved_bytes": 291504128
+  },
+  "evaluation": {
+   "peak_allocated_bytes": 249437696,
+   "peak_reserved_bytes": 291504128
+  }
+ },
+ "environment": {
+  "cuda": {
+   "created_utc": "2026-10-05T10:54:29Z",
+   "requested_device": "cuda",
+   "resolved_device": "cuda",
+   "python": "3.13.15",
+   "torch": "2.11.0+cu128",
+   "numpy": "2.1.3",
+   "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "torch_threads": 2,
+   "cuda_available": true,
+   "mps_available": false,
+   "cuda_version": "12.8",
+   "cudnn_version": 91900,
+   "gpu_name": "Tesla T4",
+   "git_head": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+   "git_dirty": false,
+   "source_sha256": {
+    "pinn.py": "de0772fd43d3353863b4c29d9cbcc45e840131414a5b7a0df9d0dff126ff8c14",
+    "diagnostics.py": "23fc85dba04b6e530cbab3a807d58f00431d85cf70440173fcaedb5f5d53dfa5",
+    "run_ab.py": "408bfffd0313306ca59accb1d7a6d05050c109fff8ab1417ef68f6e094dd1bf9",
+    "plot_ab.py": "20fc96d8f1f72ae159c7a8ae8405fc0f224d8b0726ab3310cf7df3c983afbe01",
+    "smoke.py": "99db44b5421fbd3a42ec6254ecd1a2c3e6286c89f491fbd5b67d65dda6e70120",
+    "device.py": "9047d7e9b6125a9110e89e3538dd8513b2faba50e3c55aa66350420b13e6d6fe",
+    "runs.py": "0aa82c88b79bf3f5a915da8adf801a93f865e8099921bf3bb80c369a6d74e2c6"
+   }
+  },
+  "cpu": {
+   "created_utc": "2026-10-05T11:25:43Z",
+   "requested_device": "cpu",
+   "resolved_device": "cpu",
+   "python": "3.13.15",
+   "torch": "2.11.0+cu128",
+   "numpy": "2.1.3",
+   "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+   "machine": "x86_64",
+   "torch_threads": 2,
+   "cuda_available": true,
+   "mps_available": false,
+   "cuda_version": "12.8",
+   "cudnn_version": 91900,
+   "gpu_name": null,
+   "git_head": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+   "git_dirty": false,
+   "source_sha256": {
+    "pinn.py": "de0772fd43d3353863b4c29d9cbcc45e840131414a5b7a0df9d0dff126ff8c14",
+    "diagnostics.py": "23fc85dba04b6e530cbab3a807d58f00431d85cf70440173fcaedb5f5d53dfa5",
+    "run_ab.py": "408bfffd0313306ca59accb1d7a6d05050c109fff8ab1417ef68f6e094dd1bf9",
+    "plot_ab.py": "20fc96d8f1f72ae159c7a8ae8405fc0f224d8b0726ab3310cf7df3c983afbe01",
+    "smoke.py": "99db44b5421fbd3a42ec6254ecd1a2c3e6286c89f491fbd5b67d65dda6e70120",
+    "device.py": "9047d7e9b6125a9110e89e3538dd8513b2faba50e3c55aa66350420b13e6d6fe",
+    "runs.py": "0aa82c88b79bf3f5a915da8adf801a93f865e8099921bf3bb80c369a6d74e2c6"
+   }
+  },
+  "historical": {
+   "python": "3.12.2",
+   "torch": "2.11.0",
+   "numpy": "2.0.0",
+   "platform": "macOS-26.6.2-arm64-arm-64bit",
+   "machine": "arm64",
+   "device": "cpu",
+   "torch_threads": 5,
+   "git_head": "f234b1d655d8e68a25dfc5b49370551682555c7e",
+   "git_dirty": true,
+   "source_sha256": {
+    "pinn.py": "b3adcb1f63224950b18ce4447574586c9fc82eea6d2b7758c168812f1803b0ba",
+    "diagnostics.py": "045ec3cd97ddce15c23319afca4db60bad92886478bac9c30f1302856399dc22",
+    "run_ab.py": "197da886b9fa19512827febf7390d6a5a24ace4b8589b8dc806b531a090a8b59"
+   }
+  }
+ }
+}

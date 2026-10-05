@@ -1,0 +1,854 @@
+{
+ "environment": {
+  "started_utc": "20261005T173731Z",
+  "fresh_process_evidence": {
+   "pid": 49,
+   "repo_modules_already_imported": [],
+   "torch_already_imported": false,
+   "ipython_execution_count": 1,
+   "cuda_initialized_before_this_cell": false,
+   "process_age_s_at_start": 8.7
+  },
+  "python": "3.13.15",
+  "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "cuda_device_count": 2,
+  "gpu_names": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "current_device": 0,
+  "driver": "name, driver_version, memory.total [MiB], uuid\nTesla T4, 580.178.04, 15360 MiB, GPU-33d88e8a-61e8-6d02-09d7-af0f3a6ed516\nTesla T4, 580.178.04, 15360 MiB, GPU-2927e715-33a9-08a6-ff50-ef9c90b04e19\n",
+  "cpu_count": 4,
+  "torch_threads": 2,
+  "backend_settings": {
+   "deterministic_algorithms": false,
+   "deterministic_algorithms_warn_only": false,
+   "cudnn_enabled": true,
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "cudnn_allow_tf32": true,
+   "cuda_matmul_allow_tf32": false,
+   "float32_matmul_precision": "highest",
+   "default_dtype": "torch.float32",
+   "env_CUBLAS_WORKSPACE_CONFIG": null,
+   "env_PYTHONHASHSEED": null,
+   "env_CUDA_VISIBLE_DEVICES": null,
+   "env_CUDA_LAUNCH_BLOCKING": null
+  },
+  "rng_state_sha256_initial": {
+   "cpu": "a558627e1167aeb385a185b81356f7a01428436e4ee75e33b143e7c98b6c1953",
+   "cuda": "94345525658ab9e451efc46036bca7c8447f6098bee71f6a7bfddd1e5f57863a"
+  },
+  "requested_ref": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+  "resolved_head": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+  "subject": "Add Kaggle CUDA launcher and fixed-batch smoke validation",
+  "tree_clean": true
+ },
+ "rng_state_log": [
+  {
+   "when": "before repetition 1",
+   "cpu": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+   "cuda": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+  },
+  {
+   "when": "after repetition 1",
+   "cpu": "acc9322e96481fce9cc66cead41f208821a5a9aeb610b692db27398cdebb86b7",
+   "cuda": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+  },
+  {
+   "when": "after repetition 2",
+   "cpu": "acc9322e96481fce9cc66cead41f208821a5a9aeb610b692db27398cdebb86b7",
+   "cuda": "aefdce03def94ffed42159e55677ec20e91200e1981f25b1f271b6fd99c3c263"
+  }
+ ],
+ "records": {
+  "rep1_A": {
+   "formulation": "A",
+   "seed": 42,
+   "repetition": 1,
+   "run_order": 1,
+   "device": "cuda",
+   "epochs": 15000,
+   "relative_l2_u": 0.005454103827464948,
+   "derivative_mismatch_rms": 0.10090624541044235,
+   "derivative_mismatch_max": 0.2322549819946289,
+   "value_mismatch_rms": 0.003403648966923356,
+   "value_mismatch_max": 0.010377243161201477,
+   "pde_residual_rms": 0.0026038093492388725,
+   "final_training_loss": 2.5441553589189425e-05,
+   "train_wall_s": 152.355605544,
+   "median_step_s": 0.009873520600000348,
+   "min_step_s": 0.009568651340000543,
+   "max_step_s": 0.010922582419999572,
+   "evaluation_s": 0.09998344300004192,
+   "cuda_peak_allocated_training": 42881536,
+   "cuda_peak_reserved_training": 48234496,
+   "cuda_peak_allocated_evaluation": 249230848,
+   "cuda_peak_reserved_evaluation": 291504128,
+   "checkpoint_file_sha256": "bdce7acb6bfd6ca9ee48a9674281c418022afe92792d5b913b680a4f0ba7c3bc",
+   "state_sha256": "38e1b0deff19c0f34a8106f2e17a18d39617c352f49a6a11539408020e5fff0a",
+   "result_json_sha256": "b732b8e767b768916a9b9e39aa4a3c81807ce80626630ec7341567c3177eb400",
+   "science_sha256": "ef2814c180a34eb72e0ba2c3a7337907e22646905091ad530348ce1bdaba114f",
+   "history_loss": [
+    0.5564820170402527,
+    0.016380880028009415,
+    0.0004591360630001873,
+    0.000313872704282403,
+    0.0001886401732917875,
+    0.00013320734433364123,
+    0.0004998326767235994,
+    0.0017041368409991264,
+    0.00033834477653726935,
+    0.0003243132377974689,
+    0.00023781778872944415,
+    5.8205598179483786e-05,
+    3.129636752419174e-05,
+    5.686697113560513e-05,
+    4.733095192932524e-05,
+    0.00012246464029885828,
+    6.606322131119668e-05,
+    3.649510472314432e-05,
+    7.527670823037624e-05,
+    7.336109410971403e-05,
+    8.894068014342338e-05,
+    1.7988264517043717e-05,
+    1.5980713214958087e-05,
+    6.530445534735918e-05,
+    3.059903610846959e-05,
+    1.7419330106349662e-05,
+    2.6014000468421727e-05,
+    6.792207568651065e-05,
+    2.1884663510718383e-05,
+    5.860932287760079e-05,
+    2.5441553589189425e-05
+   ],
+   "history_epochs": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    10500,
+    11000,
+    11500,
+    12000,
+    12500,
+    13000,
+    13500,
+    14000,
+    14500,
+    14999
+   ]
+  },
+  "rep1_B": {
+   "formulation": "B",
+   "seed": 42,
+   "repetition": 1,
+   "run_order": 2,
+   "device": "cuda",
+   "epochs": 15000,
+   "relative_l2_u": 0.004501420483980799,
+   "derivative_mismatch_rms": 0.007412063889205456,
+   "derivative_mismatch_max": 0.022132396697998047,
+   "value_mismatch_rms": 0.0025468876119703054,
+   "value_mismatch_max": 0.011575460433959961,
+   "pde_residual_rms": 0.008547133766114712,
+   "final_training_loss": 0.00015420341514982283,
+   "train_wall_s": 187.92094436900004,
+   "median_step_s": 0.012447228910001513,
+   "min_step_s": 0.012086330800000268,
+   "max_step_s": 0.014714141239999208,
+   "evaluation_s": 0.025938526000004458,
+   "cuda_peak_allocated_training": 43320832,
+   "cuda_peak_reserved_training": 291504128,
+   "cuda_peak_allocated_evaluation": 249230848,
+   "cuda_peak_reserved_evaluation": 291504128,
+   "checkpoint_file_sha256": "680f8c08820cb5447443e7262db96e5a153cb0faa9def7e78ca9f5adeb61a677",
+   "state_sha256": "541670afa75934385f978a5ff2f32dfd25f7835483037aa5a5e520b85404f338",
+   "result_json_sha256": "2161f8eb96b31e535aa292275e04169cd86a799a6076e481d63b24330f526ea2",
+   "science_sha256": "32203211587bb2da88d19570b3eed6678013fc0e3a94c6b544ded71662b9c7e5",
+   "history_loss": [
+    0.5564880967140198,
+    0.023394569754600525,
+    0.005259447265416384,
+    0.003974955528974533,
+    0.0018730235751718283,
+    0.0015160602051764727,
+    0.000871928408741951,
+    0.000997064751572907,
+    0.0007429681718349457,
+    0.0006419552955776453,
+    0.0016484742518514395,
+    0.00030199583852663636,
+    0.00039795873453840613,
+    0.0003938284353353083,
+    0.00044153854832984507,
+    0.0013804821064695716,
+    0.0005775203462690115,
+    0.0029237214475870132,
+    0.0016607579309493303,
+    0.00024263083469122648,
+    0.0031121689826250076,
+    0.00017526024021208286,
+    0.000177751702722162,
+    0.0001582976256031543,
+    0.0001899312192108482,
+    0.00026762534980662167,
+    0.00013869992108084261,
+    0.00015259429346770048,
+    0.00016979273641481996,
+    0.0002866400172933936,
+    0.00015420341514982283
+   ],
+   "history_epochs": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    10500,
+    11000,
+    11500,
+    12000,
+    12500,
+    13000,
+    13500,
+    14000,
+    14500,
+    14999
+   ]
+  },
+  "rep2_A": {
+   "formulation": "A",
+   "seed": 42,
+   "repetition": 2,
+   "run_order": 3,
+   "device": "cuda",
+   "epochs": 15000,
+   "relative_l2_u": 0.005956950807337085,
+   "derivative_mismatch_rms": 0.10281506925821304,
+   "derivative_mismatch_max": 0.23621368408203125,
+   "value_mismatch_rms": 0.0036402561236172915,
+   "value_mismatch_max": 0.010730579495429993,
+   "pde_residual_rms": 0.003155431943014264,
+   "final_training_loss": 3.0158769732224755e-05,
+   "train_wall_s": 148.69045729799996,
+   "median_step_s": 0.009874767889999702,
+   "min_step_s": 0.009522266279998349,
+   "max_step_s": 0.010846286040000451,
+   "evaluation_s": 0.014256458999966526,
+   "cuda_peak_allocated_training": 42846720,
+   "cuda_peak_reserved_training": 291504128,
+   "cuda_peak_allocated_evaluation": 249230848,
+   "cuda_peak_reserved_evaluation": 291504128,
+   "checkpoint_file_sha256": "4926a4a8b42092d757d64e00922e12f44b4013775ced20316b991d3fc1298696",
+   "state_sha256": "ef168e70f063468eaa342e588028e7c10f499a87802649fd157a094bece9d24c",
+   "result_json_sha256": "8b8d1f3def722b1ee4df73c27abc690f1458ece2089595c6af8b36dc191e5bdd",
+   "science_sha256": "04ada6c518d32973b0a39690bedf6e45ef34f92d9f0d8da99008d443fdcdb947",
+   "history_loss": [
+    0.5564820170402527,
+    0.016380880028009415,
+    0.0004591934266500175,
+    0.0002900641120504588,
+    0.00013710247003473341,
+    0.0005239573656581342,
+    0.0006629066192544997,
+    9.085350757231936e-05,
+    0.00017714213754516095,
+    7.465291128028184e-05,
+    0.00024646060774102807,
+    3.823971201200038e-05,
+    2.96558064292185e-05,
+    0.0002280588960275054,
+    0.0001031863794196397,
+    0.0001515018957434222,
+    5.9035359299741685e-05,
+    2.2059923139750026e-05,
+    3.0335650080814958e-05,
+    5.581587538472377e-05,
+    2.7210568077862263e-05,
+    2.085603409796022e-05,
+    1.843309473770205e-05,
+    8.462453843094409e-05,
+    0.00011568413901841268,
+    1.6155579942278564e-05,
+    2.6399622583994642e-05,
+    6.594712613150477e-05,
+    2.263403257529717e-05,
+    6.623814988415688e-05,
+    3.0158769732224755e-05
+   ],
+   "history_epochs": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    10500,
+    11000,
+    11500,
+    12000,
+    12500,
+    13000,
+    13500,
+    14000,
+    14500,
+    14999
+   ]
+  },
+  "rep2_B": {
+   "formulation": "B",
+   "seed": 42,
+   "repetition": 2,
+   "run_order": 4,
+   "device": "cuda",
+   "epochs": 15000,
+   "relative_l2_u": 0.00218244970119758,
+   "derivative_mismatch_rms": 0.004156323149800301,
+   "derivative_mismatch_max": 0.024848461151123047,
+   "value_mismatch_rms": 0.002744233002886176,
+   "value_mismatch_max": 0.013117671012878418,
+   "pde_residual_rms": 0.008329012431204319,
+   "final_training_loss": 0.00014499772805720568,
+   "train_wall_s": 188.21962493400008,
+   "median_step_s": 0.012496865240000262,
+   "min_step_s": 0.01206759140000031,
+   "max_step_s": 0.014318742440000278,
+   "evaluation_s": 0.015177763000110644,
+   "cuda_peak_allocated_training": 43259904,
+   "cuda_peak_reserved_training": 291504128,
+   "cuda_peak_allocated_evaluation": 249230848,
+   "cuda_peak_reserved_evaluation": 291504128,
+   "checkpoint_file_sha256": "4123cf1a6a8cc314740c0bc871520dd3da8bbcd02f971971beea4f2b554e71e7",
+   "state_sha256": "21c6add99966bf51cb7f7f48081e09fc87bfda141bbbe09f1c4ba657fcf8b6d9",
+   "result_json_sha256": "e5efbc2f6560c062016113202048d57c3f6762fabc5a4022b1319b13da6b37b5",
+   "science_sha256": "140251d7204724c5fa2c87d8b243053a97692140b3a0006bcb3a5bd30949e6ec",
+   "history_loss": [
+    0.5564880967140198,
+    0.023390263319015503,
+    0.008008033968508244,
+    0.014437031000852585,
+    0.0015311159659177065,
+    0.000953370297793299,
+    0.0010248387698084116,
+    0.010206082835793495,
+    0.0006006507901474833,
+    0.0012250752188265324,
+    0.0007716956315562129,
+    0.00031174265313893557,
+    0.0004032726283185184,
+    0.0003115324361715466,
+    0.00043589278357103467,
+    0.0002676264848560095,
+    0.0004366540815681219,
+    0.0018624782096594572,
+    0.0005486268200911582,
+    0.0002295224112458527,
+    0.0011498361127451062,
+    0.00017042012768797576,
+    0.00015311459719669074,
+    0.0001770519302226603,
+    0.00016028410755097866,
+    0.00014793037553317845,
+    0.0003290520398877561,
+    0.00019455088477116078,
+    0.00013527275586966425,
+    0.00011401709343772382,
+    0.00014499772805720568
+   ],
+   "history_epochs": [
+    0,
+    500,
+    1000,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    10500,
+    11000,
+    11500,
+    12000,
+    12500,
+    13000,
+    13500,
+    14000,
+    14500,
+    14999
+   ]
+  }
+ },
+ "comparison": {
+  "A": {
+   "quantities": {
+    "relative_l2_u": {
+     "repetition_1": 0.005454103827464948,
+     "repetition_2": 0.005956950807337085,
+     "exactly_equal": false,
+     "absolute_difference": 0.0005028469798721369,
+     "relative_difference": 0.08441348537791986
+    },
+    "derivative_mismatch_rms": {
+     "repetition_1": 0.10090624541044235,
+     "repetition_2": 0.10281506925821304,
+     "exactly_equal": false,
+     "absolute_difference": 0.001908823847770691,
+     "relative_difference": 0.01856560387054557
+    },
+    "pde_residual_rms": {
+     "repetition_1": 0.0026038093492388725,
+     "repetition_2": 0.003155431943014264,
+     "exactly_equal": false,
+     "absolute_difference": 0.0005516225937753916,
+     "relative_difference": 0.17481682499811657
+    },
+    "final_training_loss": {
+     "repetition_1": 2.5441553589189425e-05,
+     "repetition_2": 3.0158769732224755e-05,
+     "exactly_equal": false,
+     "absolute_difference": 4.71721614303533e-06,
+     "relative_difference": 0.1564127510809888
+    }
+   },
+   "states": {
+    "bitwise_equal": false,
+    "max_abs_difference": 0.003373265266418457,
+    "max_relative_difference": 1.3421921563711794,
+    "entries_differing": 12737,
+    "entries_total": 12737,
+    "tensors": {
+     "net.0.weight": {
+      "shape": [
+       64,
+       2
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0017086267471313477,
+      "max_relative_difference": 0.02167304212738093,
+      "entries_differing": 128
+     },
+     "net.0.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.00046178698539733887,
+      "max_relative_difference": 0.016593115165849114,
+      "entries_differing": 64
+     },
+     "net.2.weight": {
+      "shape": [
+       64,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.003373265266418457,
+      "max_relative_difference": 1.3421921563711794,
+      "entries_differing": 4096
+     },
+     "net.2.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.00047852471470832825,
+      "max_relative_difference": 0.11906671729231118,
+      "entries_differing": 64
+     },
+     "net.4.weight": {
+      "shape": [
+       64,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.002713501453399658,
+      "max_relative_difference": 1.0972996357032265,
+      "entries_differing": 4096
+     },
+     "net.4.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.00044240802526474,
+      "max_relative_difference": 0.556354489547636,
+      "entries_differing": 64
+     },
+     "net.6.weight": {
+      "shape": [
+       64,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0017030537128448486,
+      "max_relative_difference": 1.1579052961811764,
+      "entries_differing": 4096
+     },
+     "net.6.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0007104203104972839,
+      "max_relative_difference": 0.06925004124906786,
+      "entries_differing": 64
+     },
+     "net.8.weight": {
+      "shape": [
+       1,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0012653246521949768,
+      "max_relative_difference": 0.08429601083545775,
+      "entries_differing": 64
+     },
+     "net.8.bias": {
+      "shape": [
+       1
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.00016161799430847168,
+      "max_relative_difference": 0.0011767363370669343,
+      "entries_differing": 1
+     }
+    }
+   },
+   "checkpoint_file_identical": false,
+   "history_identical": false,
+   "first_logged_iteration_with_different_loss": 1000,
+   "science_identical": false,
+   "against_earlier_sessions": {
+    "repetition_1": {
+     "state_bitwise_equal_to_oct5": false,
+     "relative_l2_equal_to_oct5": false,
+     "first_logged_iteration_differing_from_oct5": 1000,
+     "relative_l2_matches_oct3_printed_digits": false
+    },
+    "repetition_2": {
+     "state_bitwise_equal_to_oct5": true,
+     "relative_l2_equal_to_oct5": true,
+     "first_logged_iteration_differing_from_oct5": null,
+     "relative_l2_matches_oct3_printed_digits": false
+    }
+   }
+  },
+  "B": {
+   "quantities": {
+    "relative_l2_u": {
+     "repetition_1": 0.004501420483980799,
+     "repetition_2": 0.00218244970119758,
+     "exactly_equal": false,
+     "absolute_difference": 0.002318970782783219,
+     "relative_difference": 0.5151642222795534
+    },
+    "derivative_mismatch_rms": {
+     "repetition_1": 0.007412063889205456,
+     "repetition_2": 0.004156323149800301,
+     "exactly_equal": false,
+     "absolute_difference": 0.003255740739405155,
+     "relative_difference": 0.4392488769756352
+    },
+    "pde_residual_rms": {
+     "repetition_1": 0.008547133766114712,
+     "repetition_2": 0.008329012431204319,
+     "exactly_equal": false,
+     "absolute_difference": 0.00021812133491039276,
+     "relative_difference": 0.025519822302903377
+    },
+    "final_training_loss": {
+     "repetition_1": 0.00015420341514982283,
+     "repetition_2": 0.00014499772805720568,
+     "exactly_equal": false,
+     "absolute_difference": 9.205687092617154e-06,
+     "relative_difference": 0.059698334720232886
+    }
+   },
+   "states": {
+    "bitwise_equal": false,
+    "max_abs_difference": 0.004027754068374634,
+    "max_relative_difference": 1.9474223768027445,
+    "entries_differing": 12736,
+    "entries_total": 12737,
+    "tensors": {
+     "net.0.weight": {
+      "shape": [
+       64,
+       2
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.001428365707397461,
+      "max_relative_difference": 0.02234033342589999,
+      "entries_differing": 128
+     },
+     "net.0.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0006310939788818359,
+      "max_relative_difference": 0.0038336302830347256,
+      "entries_differing": 64
+     },
+     "net.2.weight": {
+      "shape": [
+       64,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.003759145736694336,
+      "max_relative_difference": 1.743484973539836,
+      "entries_differing": 4095
+     },
+     "net.2.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0003695385530591011,
+      "max_relative_difference": 0.13649502387259094,
+      "entries_differing": 64
+     },
+     "net.4.weight": {
+      "shape": [
+       64,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.004027754068374634,
+      "max_relative_difference": 1.732244244669207,
+      "entries_differing": 4096
+     },
+     "net.4.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.00034140050411224365,
+      "max_relative_difference": 0.08821970621254026,
+      "entries_differing": 64
+     },
+     "net.6.weight": {
+      "shape": [
+       64,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.00373975932598114,
+      "max_relative_difference": 1.9474223768027445,
+      "entries_differing": 4096
+     },
+     "net.6.bias": {
+      "shape": [
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0004942119121551514,
+      "max_relative_difference": 0.06523070122632764,
+      "entries_differing": 64
+     },
+     "net.8.weight": {
+      "shape": [
+       1,
+       64
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0005158931016921997,
+      "max_relative_difference": 0.029957674166051898,
+      "entries_differing": 64
+     },
+     "net.8.bias": {
+      "shape": [
+       1
+      ],
+      "bitwise_equal": false,
+      "max_abs_difference": 0.0003088414669036865,
+      "max_relative_difference": 0.002616017128437151,
+      "entries_differing": 1
+     }
+    }
+   },
+   "checkpoint_file_identical": false,
+   "history_identical": false,
+   "first_logged_iteration_with_different_loss": 500,
+   "science_identical": false,
+   "against_earlier_sessions": {
+    "repetition_1": {
+     "state_bitwise_equal_to_oct5": false,
+     "relative_l2_equal_to_oct5": false,
+     "first_logged_iteration_differing_from_oct5": 500,
+     "relative_l2_matches_oct3_printed_digits": false
+    },
+    "repetition_2": {
+     "state_bitwise_equal_to_oct5": true,
+     "relative_l2_equal_to_oct5": true,
+     "first_logged_iteration_differing_from_oct5": null,
+     "relative_l2_matches_oct3_printed_digits": false
+    }
+   }
+  }
+ },
+ "bitwise_reproducible": {
+  "A": false,
+  "B": false
+ },
+ "verdict": "CASE 2: the repetitions are NOT bitwise identical for A, B. Repeated seed-42 CUDA runs differed within one process.",
+ "reference": {
+  "oct5": {
+   "session": "2026-10-05, Tesla T4, RUN_ID kaggle_20261005T105331Z_cuda_00f43dc (archive)",
+   "A": {
+    "relative_l2_u": 0.005956950807337085,
+    "derivative_mismatch_rms": 0.10281506925821304,
+    "pde_residual_rms": 0.003155431943014264,
+    "final_training_loss": 3.0158769732224755e-05,
+    "state_sha256": "ef168e70f063468eaa342e588028e7c10f499a87802649fd157a094bece9d24c",
+    "history_loss": [
+     0.5564820170402527,
+     0.016380880028009415,
+     0.0004591934266500175,
+     0.0002900641120504588,
+     0.00013710247003473341,
+     0.0005239573656581342,
+     0.0006629066192544997,
+     9.085350757231936e-05,
+     0.00017714213754516095,
+     7.465291128028184e-05,
+     0.00024646060774102807,
+     3.823971201200038e-05,
+     2.96558064292185e-05,
+     0.0002280588960275054,
+     0.0001031863794196397,
+     0.0001515018957434222,
+     5.9035359299741685e-05,
+     2.2059923139750026e-05,
+     3.0335650080814958e-05,
+     5.581587538472377e-05,
+     2.7210568077862263e-05,
+     2.085603409796022e-05,
+     1.843309473770205e-05,
+     8.462453843094409e-05,
+     0.00011568413901841268,
+     1.6155579942278564e-05,
+     2.6399622583994642e-05,
+     6.594712613150477e-05,
+     2.263403257529717e-05,
+     6.623814988415688e-05,
+     3.0158769732224755e-05
+    ]
+   },
+   "B": {
+    "relative_l2_u": 0.00218244970119758,
+    "derivative_mismatch_rms": 0.004156323149800301,
+    "pde_residual_rms": 0.008329012431204319,
+    "final_training_loss": 0.00014499772805720568,
+    "state_sha256": "21c6add99966bf51cb7f7f48081e09fc87bfda141bbbe09f1c4ba657fcf8b6d9",
+    "history_loss": [
+     0.5564880967140198,
+     0.023390263319015503,
+     0.008008033968508244,
+     0.014437031000852585,
+     0.0015311159659177065,
+     0.000953370297793299,
+     0.0010248387698084116,
+     0.010206082835793495,
+     0.0006006507901474833,
+     0.0012250752188265324,
+     0.0007716956315562129,
+     0.00031174265313893557,
+     0.0004032726283185184,
+     0.0003115324361715466,
+     0.00043589278357103467,
+     0.0002676264848560095,
+     0.0004366540815681219,
+     0.0018624782096594572,
+     0.0005486268200911582,
+     0.0002295224112458527,
+     0.0011498361127451062,
+     0.00017042012768797576,
+     0.00015311459719669074,
+     0.0001770519302226603,
+     0.00016028410755097866,
+     0.00014793037553317845,
+     0.0003290520398877561,
+     0.00019455088477116078,
+     0.00013527275586966425,
+     0.00011401709343772382,
+     0.00014499772805720568
+    ]
+   }
+  },
+  "oct3": {
+   "session": "2026-10-03, Tesla T4, RUN_ID kaggle_20261003T201630Z_cuda_00f43dc (notebook output only, printed digits)",
+   "A": {
+    "relative_l2_u_printed": "5.9875903829e-03"
+   },
+   "B": {
+    "relative_l2_u_printed": "3.045180e-03"
+   }
+  }
+ }
+}

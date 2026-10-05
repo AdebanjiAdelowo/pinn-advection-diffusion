@@ -1,0 +1,355 @@
+{
+ "passed": true,
+ "run_dir": "/kaggle/working/pinn-advection-diffusion-runs/kaggle_20261005T105331Z_cuda_00f43dc/smoke_01",
+ "provenance": {
+  "created_utc": "2026-10-05T10:54:29Z",
+  "requested_device": "cuda",
+  "resolved_device": "cuda",
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.1.3",
+  "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "torch_threads": 2,
+  "cuda_available": true,
+  "mps_available": false,
+  "cuda_version": "12.8",
+  "cudnn_version": 91900,
+  "gpu_name": "Tesla T4",
+  "git_head": "00f43dc76da5c08e41d46c572ea21f7736726c9e",
+  "git_dirty": false,
+  "source_sha256": {
+   "pinn.py": "de0772fd43d3353863b4c29d9cbcc45e840131414a5b7a0df9d0dff126ff8c14",
+   "diagnostics.py": "23fc85dba04b6e530cbab3a807d58f00431d85cf70440173fcaedb5f5d53dfa5",
+   "run_ab.py": "408bfffd0313306ca59accb1d7a6d05050c109fff8ab1417ef68f6e094dd1bf9",
+   "plot_ab.py": "20fc96d8f1f72ae159c7a8ae8405fc0f224d8b0726ab3310cf7df3c983afbe01",
+   "smoke.py": "99db44b5421fbd3a42ec6254ecd1a2c3e6286c89f491fbd5b67d65dda6e70120",
+   "device.py": "9047d7e9b6125a9110e89e3538dd8513b2faba50e3c55aa66350420b13e6d6fe",
+   "runs.py": "0aa82c88b79bf3f5a915da8adf801a93f865e8099921bf3bb80c369a6d74e2c6"
+  }
+ },
+ "note": "Smoke test only: errors after a few iterations are not results, and these timings include start-up effects and are not a benchmark.",
+ "checks": [
+  {
+   "name": "first sampled batch equals the CPU batch exactly",
+   "passed": true
+  },
+  {
+   "name": "derivative inputs are leaf tensors on the device",
+   "passed": true,
+   "input_device": "cuda:0"
+  },
+  {
+   "name": "exact solution satisfies the PDE through autograd on the device",
+   "passed": true,
+   "max_abs_residual": 6.661338147750939e-16,
+   "tolerance": 1e-10,
+   "dtype": "torch.float64"
+  },
+  {
+   "name": "float32 PDE residual on the device agrees with CPU (same weights, same points)",
+   "passed": true,
+   "max_abs_difference": 3.725290298461914e-08,
+   "tolerance": 1e-05,
+   "residual_scale": 0.09932427108287811
+  },
+  {
+   "name": "A: every parameter is on cuda",
+   "passed": true
+  },
+  {
+   "name": "A: all loss components are finite",
+   "passed": true
+  },
+  {
+   "name": "A: loss decreases on the fixed validation batch",
+   "passed": true,
+   "fixed_batch_initial_loss": 0.6007624864578247,
+   "fixed_batch_final_loss": 0.1908886730670929,
+   "training_batch_loss_first": 0.5564820170402527,
+   "training_batch_loss_last": 0.18201790750026703
+  },
+  {
+   "name": "A: diagnostics are finite",
+   "passed": true,
+   "relative_l2_u": 0.49361528469015586
+  },
+  {
+   "name": "A: checkpoint loads onto CPU",
+   "passed": true
+  },
+  {
+   "name": "A: CPU evaluation of the checkpoint agrees with the device",
+   "passed": true,
+   "max_abs_difference": 3.8743019104003906e-07,
+   "tolerance": 1e-05,
+   "relative_l2_u_cpu": 0.4936153193145799
+  },
+  {
+   "name": "B: every parameter is on cuda",
+   "passed": true
+  },
+  {
+   "name": "B: all loss components are finite",
+   "passed": true
+  },
+  {
+   "name": "B: loss decreases on the fixed validation batch",
+   "passed": true,
+   "fixed_batch_initial_loss": 0.6007689237594604,
+   "fixed_batch_final_loss": 0.4541231393814087,
+   "training_batch_loss_first": 0.5564880967140198,
+   "training_batch_loss_last": 0.43202924728393555
+  },
+  {
+   "name": "B: diagnostics are finite",
+   "passed": true,
+   "relative_l2_u": 0.9407419542514724
+  },
+  {
+   "name": "B: checkpoint loads onto CPU",
+   "passed": true
+  },
+  {
+   "name": "B: CPU evaluation of the checkpoint agrees with the device",
+   "passed": true,
+   "max_abs_difference": 1.7881393432617188e-07,
+   "tolerance": 1e-05,
+   "relative_l2_u_cpu": 0.9407419296868295
+  }
+ ],
+ "runs": {
+  "A": {
+   "epochs": 200,
+   "seed": 42,
+   "history": [
+    {
+     "epoch": 0,
+     "loss": 0.5564820170402527,
+     "pde": 0.008774294517934322,
+     "ic": 0.5459612011909485,
+     "bc_u": 0.0017465456621721387,
+     "bc_ux": null
+    },
+    {
+     "epoch": 199,
+     "loss": 0.18201790750026703,
+     "pde": 0.02578936703503132,
+     "ic": 0.10024461150169373,
+     "bc_u": 0.05598393455147743,
+     "bc_ux": null
+    }
+   ],
+   "metrics": {
+    "accuracy": {
+     "relative_l2_u": 0.49361528469015586,
+     "relative_l2_ux": 0.5711719589741598,
+     "max_abs_error_u": 0.5067304875662583
+    },
+    "pde_residual": {
+     "rms": 0.16067683696746826,
+     "max_abs": 0.7194952964782715
+    },
+    "initial_condition": {
+     "rms": 0.32770612835884094,
+     "max_abs": 0.5067511200904846,
+     "relative_l2": 0.46367815136909485
+    },
+    "periodicity": {
+     "n_t": 2001,
+     "value": {
+      "rms": 0.22857612371444702,
+      "max_abs": 0.4309258759021759
+     },
+     "derivative": {
+      "rms": 1.3707635402679443,
+      "max_abs": 2.065415620803833
+     },
+     "derivative_rms_relative_to_exact_ux": 0.447309094074074,
+     "diffusive_flux": {
+      "rms": 0.06853818148374557,
+      "max_abs": 0.10327078402042389
+     },
+     "total_flux": {
+      "rms": 0.26965925097465515,
+      "max_abs": 0.5330223441123962
+     }
+    }
+   },
+   "fixed_batch_initial_loss": 0.6007624864578247,
+   "fixed_batch_final_loss": 0.1908886730670929,
+   "fixed_batch": {
+    "generator_seed": 20261003,
+    "points": {
+     "pde": 2000,
+     "ic": 200,
+     "bc": 100
+    },
+    "initial": {
+     "loss": 0.6007624864578247,
+     "pde": 0.008766583167016506,
+     "ic": 0.5902429223060608,
+     "bc_u": 0.001752965385094285,
+     "bc_ux": null
+    },
+    "final": {
+     "loss": 0.1908886730670929,
+     "pde": 0.026212802156805992,
+     "ic": 0.11402175575494766,
+     "bc_u": 0.05065412446856499,
+     "bc_ux": null
+    }
+   },
+   "timing": {
+    "train_wall_s": 2.1938720969999395,
+    "optimization_step": {
+     "block_steps": 25,
+     "warmup_steps_excluded": 50,
+     "blocks_timed": 6,
+     "steps_timed": 149,
+     "median_step_s": 0.010861707399999431,
+     "min_step_s": 0.010763776160001726,
+     "max_step_s": 0.011239380666665966
+    },
+    "evaluation_s": 0.03732126199997765,
+    "inference": {
+     "grid": "300 x 150",
+     "points": 45000,
+     "warmup": 5,
+     "repeats": 30,
+     "median_s": 0.002515421999987666,
+     "min_s": 0.002506726999854436,
+     "max_s": 0.0025484150000920636
+    }
+   },
+   "memory": {
+    "training": {
+     "backend": "cuda",
+     "peak_allocated_bytes": 43090432,
+     "peak_reserved_bytes": 291504128
+    },
+    "evaluation": {
+     "backend": "cuda",
+     "peak_allocated_bytes": 249474560,
+     "peak_reserved_bytes": 291504128
+    }
+   }
+  },
+  "B": {
+   "epochs": 200,
+   "seed": 42,
+   "history": [
+    {
+     "epoch": 0,
+     "loss": 0.5564880967140198,
+     "pde": 0.008774294517934322,
+     "ic": 0.5459612011909485,
+     "bc_u": 0.0017465456621721387,
+     "bc_ux": 6.074144948797766e-06
+    },
+    {
+     "epoch": 199,
+     "loss": 0.43202924728393555,
+     "pde": 0.028973614796996117,
+     "ic": 0.38992035388946533,
+     "bc_u": 0.010423368774354458,
+     "bc_ux": 0.002711913548409939
+    }
+   ],
+   "metrics": {
+    "accuracy": {
+     "relative_l2_u": 0.9407419542514724,
+     "relative_l2_ux": 0.9669611607235242,
+     "max_abs_error_u": 0.9075318597443204
+    },
+    "pde_residual": {
+     "rms": 0.17738957703113556,
+     "max_abs": 0.4422554075717926
+    },
+    "initial_condition": {
+     "rms": 0.6040693521499634,
+     "max_abs": 0.9075290560722351,
+     "relative_l2": 0.8547101616859436
+    },
+    "periodicity": {
+     "n_t": 2001,
+     "value": {
+      "rms": 0.17636533081531525,
+      "max_abs": 0.2702403664588928
+     },
+     "derivative": {
+      "rms": 0.059975285083055496,
+      "max_abs": 0.13288964331150055
+     },
+     "derivative_rms_relative_to_exact_ux": 0.019571202216315066,
+     "diffusive_flux": {
+      "rms": 0.0029987641610205173,
+      "max_abs": 0.006644482258707285
+     },
+     "total_flux": {
+      "rms": 0.17808982729911804,
+      "max_abs": 0.27688485383987427
+     }
+    }
+   },
+   "fixed_batch_initial_loss": 0.6007689237594604,
+   "fixed_batch_final_loss": 0.4541231393814087,
+   "fixed_batch": {
+    "generator_seed": 20261003,
+    "points": {
+     "pde": 2000,
+     "ic": 200,
+     "bc": 100
+    },
+    "initial": {
+     "loss": 0.6007689237594604,
+     "pde": 0.008766583167016506,
+     "ic": 0.5902429223060608,
+     "bc_u": 0.001752965385094285,
+     "bc_ux": 6.468168976425659e-06
+    },
+    "final": {
+     "loss": 0.4541231393814087,
+     "pde": 0.031060032546520233,
+     "ic": 0.3889111280441284,
+     "bc_u": 0.030613290145993233,
+     "bc_ux": 0.0035386953968554735
+    }
+   },
+   "timing": {
+    "train_wall_s": 2.866451288999997,
+    "optimization_step": {
+     "block_steps": 25,
+     "warmup_steps_excluded": 50,
+     "blocks_timed": 6,
+     "steps_timed": 149,
+     "median_step_s": 0.014377046850000663,
+     "min_step_s": 0.013651310880004531,
+     "max_step_s": 0.015314756560001115
+    },
+    "evaluation_s": 0.03486666300000252,
+    "inference": {
+     "grid": "300 x 150",
+     "points": 45000,
+     "warmup": 5,
+     "repeats": 30,
+     "median_s": 0.0025250820000337626,
+     "min_s": 0.002511718000050678,
+     "max_s": 0.0025611129999560944
+    }
+   },
+   "memory": {
+    "training": {
+     "backend": "cuda",
+     "peak_allocated_bytes": 43609088,
+     "peak_reserved_bytes": 291504128
+    },
+    "evaluation": {
+     "backend": "cuda",
+     "peak_allocated_bytes": 249474560,
+     "peak_reserved_bytes": 291504128
+    }
+   }
+  }
+ }
+}

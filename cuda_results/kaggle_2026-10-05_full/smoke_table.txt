@@ -1,0 +1,44 @@
+platform                                                                 Kaggle                                    Kaggle
+GPU                                                                    Tesla T4                                  Tesla T4
+git REF                                00f43dc76da5c08e41d46c572ea21f7736726c9e  00f43dc76da5c08e41d46c572ea21f7736726c9e
+git HEAD                               00f43dc76da5c08e41d46c572ea21f7736726c9e  00f43dc76da5c08e41d46c572ea21f7736726c9e
+RUN_ID                                     kaggle_20261005T105331Z_cuda_00f43dc      kaggle_20261005T105331Z_cuda_00f43dc
+formulation                                                                   A                                         B
+seed                                                                         42                                        42
+iterations                                                                  200                                       200
+requested / resolved device                                         cuda / cuda                               cuda / cuda
+fixed-batch loss, untrained                                            0.600762                                  0.600769
+fixed-batch loss, after training                                       0.190889                                  0.454123
+training batch loss, iteration 0                                       0.556482                                  0.556488
+training batch loss, last iteration                                    0.182018                                  0.432029
+relative L2 of u (not a result)                                        0.493615                                  0.940742
+PDE residual RMS, fixed grid                                           0.160677                                   0.17739
+IC error RMS                                                           0.327706                                  0.604069
+periodicity value RMS                                                  0.228576                                  0.176365
+periodicity derivative RMS                                              1.37076                                 0.0599753
+analytical residual, max abs                                        6.66134e-16                               6.66134e-16
+CUDA vs CPU residual, max abs diff                                  3.72529e-08                               3.72529e-08
+first batch equals CPU batch                                               True                                      True
+median step time [ms], synchronised                                     10.8617                                    14.377
+training wall time [s]                                                  2.19387                                   2.86645
+evaluation time [s]                                                   0.0373213                                 0.0348667
+inference 300 x 150 [ms]                                                2.51542                                   2.52508
+CUDA peak allocated, training [MiB]                                     41.0942                                   41.5889
+CUDA peak reserved, training [MiB]                                          278                                       278
+CUDA peak allocated, evaluation [MiB]                                   237.917                                   237.917
+CUDA peak reserved, evaluation [MiB]                                        278                                       278
+checkpoint loads and evaluates on CPU                                      True                                      True
+checkpoint CPU vs CUDA, max abs diff                                 3.8743e-07                               1.78814e-07
+
+Projected from the 200-iteration smoke; not a benchmark or guarantee.
+{
+ "label": "Projected from the 200-iteration smoke; not a benchmark or guarantee.",
+ "iterations": 15000,
+ "seeds": 5,
+ "per_run_s": {
+  "A": 162.9256109999915,
+  "B": 215.65570275000997
+ },
+ "cuda_training_total_s": 1892.9065687500074,
+ "excluded": "evaluation, figures, start-up and the same-session CPU reference run"
+}

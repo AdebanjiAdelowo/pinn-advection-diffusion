@@ -149,7 +149,7 @@ python smoke.py --device cuda   # short device check, 200 iterations, not a resu
 python run_ab.py --device cuda
 ```
 
-Running on a remote NVIDIA GPU is described in [REMOTE_GPU.md](REMOTE_GPU.md), with launchers for Google Colab (`colab/run_cuda.ipynb`) and Kaggle (`kaggle/run_cuda.ipynb`) that run the same code.
+Running on a remote NVIDIA GPU is described in [REMOTE_GPU.md](REMOTE_GPU.md), with launchers for Google Colab (`colab/run_cuda.ipynb`) and Kaggle (`kaggle/run_cuda.ipynb`) that run the same code. Tesla T4 CUDA validation and reproducibility results are documented in [REMOTE_GPU.md](REMOTE_GPU.md#measured-results-on-a-tesla-t4), with the supporting evidence in [cuda_results/](cuda_results/).
 
 ### Tests
 

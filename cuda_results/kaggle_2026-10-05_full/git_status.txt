@@ -1,0 +1,4 @@
+requested REF 00f43dc76da5c08e41d46c572ea21f7736726c9e
+resolved HEAD 00f43dc76da5c08e41d46c572ea21f7736726c9e
+subject Add Kaggle CUDA launcher and fixed-batch smoke validation
+status --porcelain: (clean)

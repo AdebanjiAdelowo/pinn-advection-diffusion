@@ -1,0 +1,10 @@
+{
+ "torch": "2.11.0+cu128",
+ "torch_cuda": "12.8",
+ "cuda_available": true,
+ "gpu_names": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "pip_installed": []
+}
