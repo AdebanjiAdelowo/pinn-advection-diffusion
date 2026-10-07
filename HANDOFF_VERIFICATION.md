@@ -1,0 +1,10 @@
+# Handoff: PINN advection-diffusion verification
+
+## Current scientific status
+The periodic linear advection-diffusion PDE is well posed and has an exact Fourier solution. The current PINN formulation enforces both value and derivative periodicity, appropriate for the second-order periodic problem. The historical value-only boundary formulation was incomplete and is retained as a controlled comparison. At fixed training budget the corrected formulation does not necessarily improve global L2 error; that is an optimization/loss-balancing result, not evidence that derivative periodicity is unnecessary.
+
+## Local work
+Run all CPU/device/CUDA-result tests. Reproduce exact-solution residual checks and the counterexample showing value periodicity alone does not imply derivative periodicity. Reproduce multi-seed A/B training with unchanged budgets on the available device, recording PDE/IC/value-BC/derivative-BC losses separately plus relative L2 error. Preserve hardware/provenance. Compare against a cheap classical solver/exact solution so the PINN is presented as a scientific-ML formulation study, not a superior solver.
+
+## Claude prompt
+Continue the rigorous audit of pinn-advection-diffusion. Read this handoff, SCIENTIFIC_AUDIT.md, README, tests and CUDA provenance before editing. Run the full test suite. Verify the exact analytical solution satisfies PDE, IC and both periodic traces. Preserve the historical value-only formulation as an explicitly incomplete control. Reproduce A/B multi-seed training without changing budgets after seeing results. Report every loss component and solution error, including cases where the mathematically complete BC trains worse. Do not claim PINN superiority over classical methods for this simple PDE. Preserve CUDA provenance and show findings before commits; do not merge or force-push.
