@@ -10,6 +10,15 @@ The exact solution is:
 
 $$u(x,t) = e^{-\nu(2\pi)^2 t}\,\sin\!\bigl(2\pi(x - ct)\bigr)$$
 
+
+## Project overview
+
+Physics-Informed Neural Networks (PINNs) train a neural network to satisfy a differential equation rather than relying only on labelled solution data. This small project uses a one-dimensional advection-diffusion equation with a known exact solution so that the method can be checked quantitatively rather than judged only from a visually plausible curve.
+
+The network is trained using the PDE residual, the initial condition and periodic boundary conditions. The repository keeps both the original boundary formulation and a corrected formulation that enforces periodicity of both the solution and its spatial derivative, as required for the intended second-order periodic problem.
+
+The project is best viewed as a controlled PINN study, not as evidence that a PINN is preferable to a classical solver for this simple linear PDE. The planned rerun will compare the two formulations over multiple seeds and against a conventional numerical baseline.
+
 ## Scientific status at a glance
 
 > **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
