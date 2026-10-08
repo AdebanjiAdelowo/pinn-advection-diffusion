@@ -10,6 +10,19 @@ The exact solution is:
 
 $$u(x,t) = e^{-\nu(2\pi)^2 t}\,\sin\!\bigl(2\pi(x - ct)\bigr)$$
 
+## Scientific status at a glance
+
+> **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
+
+| | |
+|---|---|
+| **Current status** | **QUALIFIED — comparative rerun pending** |
+| **Problem** | PINN solution of a periodic 1D advection-diffusion equation with an exact solution |
+| **Methods** | PyTorch automatic differentiation with PDE, initial-condition and periodic boundary losses |
+| **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem |
+| **Current finding** | Corrected formulation B is mathematically complete; a fixed training budget does not guarantee lower global error than historical value-only formulation A |
+| **Pending update** | Multi-seed A/B comparison with identical budgets, all loss components and a classical numerical baseline |
+
 ## Approach
 
 The PDE residual, initial condition loss, and boundary condition loss are enforced simultaneously during training via automatic differentiation (no labelled interior data required):
