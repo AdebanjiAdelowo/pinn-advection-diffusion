@@ -1,5 +1,7 @@
 # PINN for the 1D Advection-Diffusion Equation
 
+[![Scientific CI](https://github.com/AdebanjiAdelowo/pinn-advection-diffusion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AdebanjiAdelowo/pinn-advection-diffusion/actions/workflows/ci.yml)
+
 A Physics-Informed Neural Network (PINN) implemented in PyTorch for the 1D advection-diffusion PDE:
 
 $$u_t + c\,u_x = \nu\,u_{xx}, \quad x \in [0,1],\; t \in [0, T], \qquad c = 1,\; \nu = 0.05,\; T = 0.5$$
