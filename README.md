@@ -25,7 +25,7 @@ The project is best viewed as a controlled PINN study, not as evidence that a PI
 
 | | |
 |---|---|
-| **Current status** | **QUALIFIED — comparative rerun pending** |
+| **Current status** | **QUALIFIED: comparative rerun pending** |
 | **Problem** | PINN solution of a periodic 1D advection-diffusion equation with an exact solution |
 | **Methods** | PyTorch automatic differentiation with PDE, initial-condition and periodic boundary losses |
 | **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem |
