@@ -1,5 +1,7 @@
 # PINN for the 1D Advection-Diffusion Equation
 
+[![Scientific CI](https://github.com/AdebanjiAdelowo/pinn-advection-diffusion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AdebanjiAdelowo/pinn-advection-diffusion/actions/workflows/ci.yml)
+
 A Physics-Informed Neural Network (PINN) implemented in PyTorch for the 1D advection-diffusion PDE:
 
 $$u_t + c\,u_x = \nu\,u_{xx}, \quad x \in [0,1],\; t \in [0, T], \qquad c = 1,\; \nu = 0.05,\; T = 0.5$$
@@ -9,6 +11,28 @@ with initial condition $u(x,0) = \sin(2\pi x)$ and periodic boundary conditions 
 The exact solution is:
 
 $$u(x,t) = e^{-\nu(2\pi)^2 t}\,\sin\!\bigl(2\pi(x - ct)\bigr)$$
+
+
+## Project overview
+
+Physics-Informed Neural Networks (PINNs) train a neural network to satisfy a differential equation rather than relying only on labelled solution data. This small project uses a one-dimensional advection-diffusion equation with a known exact solution so that the method can be checked quantitatively rather than judged only from a visually plausible curve.
+
+The network is trained using the PDE residual, the initial condition and periodic boundary conditions. The repository keeps both the original boundary formulation and a corrected formulation that enforces periodicity of both the solution and its spatial derivative, as required for the intended second-order periodic problem.
+
+The project is best viewed as a controlled PINN study, not as evidence that a PINN is preferable to a classical solver for this simple linear PDE. The planned rerun will compare the two formulations over multiple seeds and against a conventional numerical baseline.
+
+## Scientific status at a glance
+
+> **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
+
+| | |
+|---|---|
+| **Current status** | **QUALIFIED: comparative rerun pending** |
+| **Problem** | PINN solution of a periodic 1D advection-diffusion equation with an exact solution |
+| **Methods** | PyTorch automatic differentiation with PDE, initial-condition and periodic boundary losses |
+| **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem |
+| **Current finding** | Corrected formulation B is mathematically complete; a fixed training budget does not guarantee lower global error than historical value-only formulation A |
+| **Pending update** | Multi-seed A/B comparison with identical budgets, all loss components and a classical numerical baseline |
 
 ## Approach
 
