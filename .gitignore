@@ -7,3 +7,6 @@ results/*/
 runs/
 runs30k/
 *.pt
+
+# source archives of the CUDA runs (hashes are in cuda_results/MANIFEST.sha256); kept locally, not committed
+source_archives/
