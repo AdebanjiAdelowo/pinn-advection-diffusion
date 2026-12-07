@@ -23,11 +23,11 @@ The project is best viewed as a controlled PINN study, not as evidence that a PI
 
 ## Scientific status at a glance
 
-> **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
+> This summary reflects the evidence in the repository, checked and reproduced in December 2026 ([evidence](docs/PERIODIC_BC_EVIDENCE.md)). Historical numerical results remain documented below for provenance.
 
 | | |
 |---|---|
-| **Current status** | **QUALIFIED: comparative rerun pending** |
+| **Current status** | **STRONG TO DISCUSS WITH QUALIFICATIONS**: a controlled study of PINN formulation and training, not a comparison with classical solvers |
 | **Problem** | PINN solution of a periodic 1D advection-diffusion equation with an exact solution |
 | **Methods** | PyTorch automatic differentiation with PDE, initial-condition and periodic boundary losses |
 | **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem; the five-seed, 15 000-epoch A/B results reproduce bit for bit from the current code on CPU ([evidence](docs/PERIODIC_BC_EVIDENCE.md)) |
