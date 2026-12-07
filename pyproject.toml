@@ -11,6 +11,9 @@ dependencies = [
 ]
 
 [dependency-groups]
+deepxde = [
+    "deepxde>=1.15.1",
+]
 dev = [
     "nbformat>=5.11.1",
     "pytest>=8",
