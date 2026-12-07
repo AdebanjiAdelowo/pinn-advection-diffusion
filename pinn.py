@@ -130,7 +130,7 @@ def sample_batch(device="cpu"):
 
 def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
           seed: int | None = None, verbose: bool = True, return_history: bool = False,
-          device="cpu", timer=None):
+          device="cpu", timer=None, init: str = "default", pde_on_ic_bc: bool = False):
     """Train the PINN. `derivative_bc=False` is the original value-only periodic BC.
 
     `seed` re-seeds torch/numpy before the network is built (the module-level
@@ -141,12 +141,32 @@ def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
     `device` is `cpu` (default), `mps`, `cuda` or `auto`; the network is built on
     CPU and then moved. `timer` is an optional `device.StepTimer` that records
     synchronised optimisation-step times (logging is outside the timed blocks).
+
+    Two opt-in switches reproduce, one at a time, how DeepXDE's setup differs
+    (used by `run_ablation.py`); the defaults leave training bit-for-bit unchanged:
+
+    * `init="glorot_normal"`: Xavier-normal weights and zero biases, as DeepXDE's
+      "Glorot normal". The weights come from a separate generator seeded with the
+      same seed, so the main random stream, and therefore every training batch,
+      is identical to the default run of that seed.
+    * `pde_on_ic_bc=True`: the PDE residual is also evaluated at the IC points and
+      at both ends of the periodic pairs (2000 + 200 + 200 points), as DeepXDE
+      does. No extra random numbers are drawn.
     """
+    if init not in ("default", "glorot_normal"):
+        raise ValueError(f"unknown init {init!r}")
     device = resolve_device(device)
     if seed is not None:
         torch.manual_seed(seed)
         np.random.seed(seed)
-    model = PINN(width=64, depth=4).to(device)
+    model = PINN(width=64, depth=4)
+    if init == "glorot_normal":
+        gen = torch.Generator().manual_seed(42 if seed is None else seed)
+        for layer in model.net:
+            if isinstance(layer, nn.Linear):
+                nn.init.xavier_normal_(layer.weight, generator=gen)
+                nn.init.zeros_(layer.bias)
+    model = model.to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=5000, gamma=0.5)
     history = []
@@ -166,7 +186,13 @@ def train(n_epochs: int = 15000, lr: float = 1e-3, derivative_bc: bool = True,
         loss_bc = loss_bc_u if loss_bc_ux is None else loss_bc_u + loss_bc_ux
 
         # --- PDE collocation points ---
-        r = pde_residual(model, x_pde, t_pde)
+        if pde_on_ic_bc:
+            zeros, ones = torch.zeros_like(t_bc), torch.ones_like(t_bc)
+            x_r = torch.cat([x_pde, x_ic, zeros, ones]).detach().requires_grad_(True)
+            t_r = torch.cat([t_pde, t_ic, t_bc, t_bc]).detach().requires_grad_(True)
+            r = pde_residual(model, x_r, t_r)
+        else:
+            r = pde_residual(model, x_pde, t_pde)
         loss_pde = torch.mean(r ** 2)
 
         loss = loss_ic + loss_bc + loss_pde
