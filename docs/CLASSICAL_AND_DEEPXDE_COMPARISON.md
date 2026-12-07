@@ -66,11 +66,55 @@ Every DeepXDE seed (1.38e-3 to 2.42e-3) has a lower relative L2 error than every
 
 ### Interpretation
 
-With the same loss terms, network size and budget, the DeepXDE implementation of formulation B trains to a lower error and a lower PDE residual than the base implementation, and avoids the PDE-residual increase seen for base-study B. This independent implementation supports the base study's conclusion that B's weak result at 15 000 epochs is an optimisation issue rather than a flaw in the corrected formulation. Which of the three remaining differences causes it, most plausibly the initialisation, was not tested. A follow-up would vary one factor at a time.
+With the same loss terms, network size and budget, the DeepXDE implementation of formulation B trains to a lower error and a lower PDE residual than the base implementation, and avoids the PDE-residual increase seen for base-study B. This independent implementation supports the base study's conclusion that B's weak result at 15 000 epochs is an optimisation issue rather than a flaw in the corrected formulation. Section 4 tests the remaining differences one at a time: the initialisation accounts for most of the gap, but not all of it.
 
 It does not show that DeepXDE is generally better, and the DeepXDE PINN remains about 15 times less accurate than Crank-Nicolson on the same grid, at about 50 000 times the cost.
 
-## 4. DeepXDE issues found and how they were handled
+## 4. One-factor-at-a-time test of the gap
+
+Run on 7 December 2026 at `4ba2d57` (clean tree, CPU, shared machine), 15 000 epochs, seeds 42, 0, 1, 2, 3.
+
+**Design.** Two switches were added to `pinn.train`, each reproducing one DeepXDE difference in this repository's implementation of formulation B:
+
+- `init="glorot_normal"`: Xavier-normal weights and zero biases, DeepXDE's "Glorot normal";
+- `pde_on_ic_bc=True`: the PDE residual is also evaluated at the 200 initial points and at both ends of the 100 periodic pairs (2400 points), as in DeepXDE.
+
+Neither switch draws from the main random stream (the Glorot weights come from a separate generator seeded with the same seed), so for each seed every training batch is identical to the committed formulation-B run. Each configuration is therefore paired seed by seed with `results/ab_results.json`, which reproduces bit for bit. Tests check that the switches leave the random stream unchanged and that the default path is bit-identical to the code at `3a943c7`. The third difference, the random streams, is not a mechanism and cannot be switched; it is what is left over. Data: [evidence/ablation_2026-12-07_15000epochs_results.csv](evidence/ablation_2026-12-07_15000epochs_results.csv).
+
+```bash
+uv run python run_ablation.py --seeds 42 0 1 2 3
+```
+
+**Relative L2 error of u, per seed (42, 0, 1, 2, 3):**
+
+| Configuration | 42 | 0 | 1 | 2 | 3 | Mean ± SD | Geometric mean |
+|---|---|---|---|---|---|---|---|
+| B, committed | 2.33e-3 | 4.02e-3 | 1.28e-2 | 6.42e-3 | 8.20e-3 | 6.76e-3 ± 4.07e-3 | 5.76e-3 |
+| B + Glorot initialisation | 3.36e-3 | 5.70e-3 | 1.81e-3 | 2.03e-3 | 2.29e-3 | 3.04e-3 ± 1.60e-3 | 2.76e-3 |
+| B + PDE at IC/BC points | 2.57e-3 | 2.40e-3 | 1.61e-2 | 3.45e-3 | 6.35e-3 | 6.18e-3 ± 5.78e-3 | 4.65e-3 |
+| B + both | 2.71e-3 | 3.02e-3 | 8.92e-3 | 1.55e-3 | 2.60e-3 | 3.76e-3 ± 2.94e-3 | 3.12e-3 |
+| DeepXDE B (not paired) | 1.63e-3 | 1.98e-3 | 1.43e-3 | 1.38e-3 | 2.42e-3 | 1.77e-3 ± 0.43e-3 | 1.73e-3 |
+
+**Paired counts against committed B (lower in how many of 5 seeds):**
+
+| Configuration | Rel. L2 of u | PDE residual RMS | IC error RMS | Rel. L2 of u_x | Share of the log gap to DeepXDE closed |
+|---|---|---|---|---|---|
+| + Glorot | 3/5 | 5/5 (1.05e-2 → 6.7e-3) | 5/5 (5.9e-3 → 2.9e-3) | 5/5 | 61 % |
+| + PDE at IC/BC | 3/5 | 5/5 (→ 8.1e-3) | 4/5 | 3/5 | 18 % |
+| + both | 4/5 | 5/5 (→ 5.8e-3) | 5/5 (→ 3.4e-3) | 5/5 | 51 % |
+
+"Share of the log gap" is log(geometric-mean error of B / of the configuration) divided by log(geometric-mean error of B / of DeepXDE), where the gap is a factor of 3.3.
+
+**Findings.**
+
+1. The initialisation is the main factor. With Glorot initialisation alone, the PDE residual, the initial-condition error and the relative error of u_x all fall in every seed (the periodic derivative mismatch falls in 4 of 5); the mean error of u halves and its spread across seeds falls from 4.07e-3 to 1.60e-3. B's raised PDE residual at 15 000 epochs is partly an initialisation effect: 6.7e-3 with Glorot, against 1.05e-2 for B and 3.9e-3 for A with the default initialisation, so Glorot removes about 58 % of B's excess over A.
+2. The error of u itself does not improve in every seed: it rises for seeds 42 and 0. So the initialisation improves the typical and worst-case runs rather than every run.
+3. Evaluating the PDE at the IC and boundary points has a small, inconsistent effect on its own (geometric mean 0.81 of B, worse for seed 1) and adds nothing on top of Glorot (both: 3.12e-3 against 2.76e-3 for Glorot alone).
+4. The two factors together do not reproduce DeepXDE: only seed 2 of "both" falls in DeepXDE's range (1.38e-3 to 2.42e-3), and seed 1 stays at 8.9e-3. About half of the gap on a log scale is explained; the rest is attributable to the random streams (different points and weights, seen through only five seeds per implementation) or to an implementation difference not identified here. This test cannot separate those two.
+
+The bottom line is unchanged: the corrected formulation B is sensitive to how it is initialised and optimised, and the initialisation is a clear, measured part of that.
+
+## 5. DeepXDE issues found and how they were handled
 
 Both are covered by tests in `tests/test_deepxde_comparison.py`.
 
@@ -79,7 +123,7 @@ Both are covered by tests in `tests/test_deepxde_comparison.py`.
 
 Two smaller adaptations: a geometry subclass places exactly 100 boundary points at each end at the same random times (DeepXDE's sampler splits them at random and its resampler stops if the count changes), and boundary and initial points are recognised by exact equality, because DeepXDE's float32 tolerance occasionally counted an interior point with t ≈ 3.5e-7 as an initial point.
 
-## 5. Reproducing
+## 6. Reproducing
 
 ```bash
 uv sync --group deepxde
@@ -89,10 +133,10 @@ DDE_BACKEND=pytorch uv run --group deepxde python run_deepxde.py --seeds 42 0 1 
 
 The classical run takes seconds. The DeepXDE run took about 16 minutes on this machine (5 × 185 s).
 
-## 6. Limitations
+## 7. Limitations
 
 - One linear PDE with one smooth initial condition; five seeds per implementation; one training budget for DeepXDE.
-- DeepXDE and the base study differ in initialisation, PDE-point set and random streams, so the DeepXDE advantage cannot be attributed to one cause.
+- The one-factor test (section 4) attributes about half of the DeepXDE gap, mostly to the initialisation; the rest is not attributed. Five seeds per configuration, one budget, one Glorot variant (normal, zero biases).
 - DeepXDE was not run for formulation A or at 30 000 iterations.
 - Wall times come from a shared machine. The classical and PINN costs differ by four to five orders of magnitude, so the conclusion does not depend on that noise.
 - DeepXDE's own determinism holds on this machine (a test checks bit-identical weights for a fixed seed); it was not checked across platforms.
