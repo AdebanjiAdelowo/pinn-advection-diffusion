@@ -7,6 +7,9 @@ import torch
 
 os.environ.setdefault("DDE_BACKEND", "pytorch")
 pytest.importorskip("deepxde")
+# Importing DeepXDE (here, at collection time) makes MPS/CUDA the torch default device for
+# the whole session when available; reset it so every other test runs on CPU.
+torch.set_default_device("cpu")
 
 import deepxde_comparison as dc  # noqa: E402
 
