@@ -19,7 +19,7 @@ Physics-Informed Neural Networks (PINNs) train a neural network to satisfy a dif
 
 The network is trained using the PDE residual, the initial condition and periodic boundary conditions. The repository keeps both the original boundary formulation and a corrected formulation that enforces periodicity of both the solution and its spatial derivative, as required for the intended second-order periodic problem.
 
-The project is best viewed as a controlled PINN study, not as evidence that a PINN is preferable to a classical solver for this simple linear PDE. The planned rerun will compare the two formulations over multiple seeds and against a conventional numerical baseline.
+The project is best viewed as a controlled PINN study, not as evidence that a PINN is preferable to a classical solver for this simple linear PDE. The two formulations are compared below over five paired seeds with identical training budgets; the PINN has not been compared against a conventional numerical solver.
 
 ## Scientific status at a glance
 
@@ -30,9 +30,9 @@ The project is best viewed as a controlled PINN study, not as evidence that a PI
 | **Current status** | **QUALIFIED: comparative rerun pending** |
 | **Problem** | PINN solution of a periodic 1D advection-diffusion equation with an exact solution |
 | **Methods** | PyTorch automatic differentiation with PDE, initial-condition and periodic boundary losses |
-| **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem |
+| **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem; the five-seed, 15 000-epoch A/B results reproduce bit for bit from the current code on CPU ([evidence](docs/PERIODIC_BC_EVIDENCE.md)) |
 | **Current finding** | Corrected formulation B is mathematically complete; a fixed training budget does not guarantee lower global error than historical value-only formulation A |
-| **Pending update** | Multi-seed A/B comparison with identical budgets, all loss components and a classical numerical baseline |
+| **Pending update** | Comparison against a classical numerical baseline (the multi-seed A/B comparison with identical budgets and all loss components is in the Results section) |
 
 ## Approach
 
@@ -94,7 +94,7 @@ All numbers below are from `results/` and were computed after training by `diagn
 
 ### Historical formulation A (value periodicity only)
 
-Relative $L^2$ error **5.140 × 10⁻³** for seed 42, the originally reported ~5 × 10⁻³. A from-scratch 15 000-epoch retrain of the original code (CPU, 136 s) reproduced this value and regenerated `pinn_result.png` byte for byte. Over the five seeds at 15 000 epochs, relative $L^2$ is 5.64 × 10⁻³ ± 0.46 × 10⁻³ (range 5.1 to 6.2 × 10⁻³) and the RMS derivative mismatch $u_x(0,t) - u_x(1,t)$ is 0.131. This is a correct measurement of the value-only formulation; what it did not measure was the derivative condition.
+Relative $L^2$ error **5.140 × 10⁻³** for seed 42, the originally reported ~5 × 10⁻³. A from-scratch 15 000-epoch retrain of the original code (CPU, 136 s) reproduced this value and regenerated `pinn_result.png` byte for byte. A later retrain with the current code (December 2026, matplotlib 3.11.2) again gives 5.140 × 10⁻³ and the same error field, but the PNG bytes differ because of text and layout rendering. Over the five seeds at 15 000 epochs, relative $L^2$ is 5.64 × 10⁻³ ± 0.46 × 10⁻³ (range 5.1 to 6.2 × 10⁻³) and the RMS derivative mismatch $u_x(0,t) - u_x(1,t)$ is 0.131. This is a correct measurement of the value-only formulation; what it did not measure was the derivative condition.
 
 ![PINN result, formulation A, seed 42](pinn_result.png)
 
@@ -146,6 +146,8 @@ The corrected loss enforces the intended periodic derivative condition and reduc
 
 ## Usage
 
+`pyproject.toml` and `uv.lock` pin the environment of the committed CPU results (Python 3.12, torch 2.11.0, numpy 2.0.0); `uv sync` creates it in `.venv/`, and `uv run python ...` runs any command below in it. `requirements.txt` gives looser lower bounds.
+
 ```bash
 pip install -r requirements.txt
 python pinn.py                  # formulation B
@@ -177,4 +179,4 @@ Running on a remote NVIDIA GPU is described in [REMOTE_GPU.md](REMOTE_GPU.md), w
 
 ### Tests
 
-`python -m pytest tests -q` (needs `pytest`). The tests check the boundary loss terms, the autograd connection of $u_x$, that the exact solution satisfies the PDE and both periodicity conditions, the relative-error formula, and that `derivative_bc=False` reproduces the original training loop exactly. They also check device selection, that the sampled points are identical on CPU and on an accelerator, that checkpoints load on CPU, and that the historical result files cannot be overwritten.
+`python -m pytest tests -q` (needs `pytest`; `nbformat` for the notebook checks, both in the uv `dev` group). The suite runs on CPU without network access. The tests check the boundary loss terms, the autograd connection of $u_x$, that the exact solution satisfies the PDE and both periodicity conditions, the relative-error formula, and that `derivative_bc=False` reproduces the original training loop exactly. They also check device selection, that the sampled points are identical on CPU and on an accelerator, that checkpoints load on CPU, and that the historical result files cannot be overwritten.
