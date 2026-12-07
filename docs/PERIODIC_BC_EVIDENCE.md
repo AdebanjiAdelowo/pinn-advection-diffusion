@@ -70,11 +70,24 @@ Runtime is the one quantity that did not reproduce. The rerun took 240.5 s (A) a
 
 ### 3.3 Post-hoc 30 000-epoch diagnostic
 
-Only seed 42 was rerun, as a spot check. All 36 metric values (A and B × 18) are identical to the committed `results/ab_results_30000epochs.json`: relative L2 3.070658e-3 (A) and 1.699144e-3 (B), RMS derivative mismatch 7.54e-2 (A) and 2.81e-3 (B). Seeds 0 to 3 at 30 000 epochs were not rerun; they share the recorded source hashes with the reproduced runs. To rerun them (about 1 to 1.5 h on this machine when it is shared):
+All five seeds were rerun, in two executions: seed 42 at `f5feaec` (spot check), and seeds 0 to 3 at `3a943c7` (clean tree, 8 sequential runs, 273 to 347 s each, about 40 min in total).
 
 ```bash
-uv run python run_ab.py --seeds 42 0 1 2 3 --epochs 30000 --device cpu
+uv run python run_ab.py --seeds 42 --epochs 30000 --device cpu
+uv run python run_ab.py --seeds 0 1 2 3 --epochs 30000 --device cpu
 ```
+
+All 180 metric values (10 runs × 18 metrics) are identical to the committed `results/ab_results_30000epochs.json`. Relative L2 of u, committed = rerun:
+
+| Seed | A | B |
+|---|---|---|
+| 42 | 3.070658e-3 | 1.699144e-3 |
+| 0 | 6.702879e-3 | 1.541288e-3 |
+| 1 | 6.487239e-3 | 2.822908e-3 |
+| 2 | 4.442018e-3 | 1.767494e-3 |
+| 3 | 3.061070e-3 | 3.045827e-3 |
+
+The aggregates in the README (A 4.75e-3 ± 1.8e-3, B 2.18e-3 ± 0.70e-3) are therefore unchanged. Data for seeds 0 to 3: [`evidence/rerun_2026-12-07_30000epochs_seeds0-3_ab_results.csv`](evidence/rerun_2026-12-07_30000epochs_seeds0-3_ab_results.csv). This confirms that the numbers reproduce; it does not change the status of the 30 000-epoch study, which was decided after seeing the primary result.
 
 ## 4. Tests
 
@@ -104,4 +117,4 @@ The result files under `results/` were not changed: the regeneration confirms th
 - No classical numerical baseline has been run against the PINN. `fourier_reference.py` exists but belongs to the out-of-scope extension and is not used in any reported comparison.
 - Bit-for-bit reproduction was shown on one machine and environment (macOS arm64, torch 2.11.0 CPU). A Kaggle CPU run of A, seed 42 at `00f43dc` gave 4.988e-3, not 5.140e-3, so the numbers depend on the platform at round-off level.
 - Runtimes were not reproduced (shared machine).
-- The DeepXDE extension remains AUDIT PENDING and was not checked here.
+- The DeepXDE extension is reported separately in [CLASSICAL_AND_DEEPXDE_COMPARISON.md](CLASSICAL_AND_DEEPXDE_COMPARISON.md).

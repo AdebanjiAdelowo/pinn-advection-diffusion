@@ -122,7 +122,7 @@ The comparison was fixed in advance: five seeds, 15 000 epochs, unit loss weight
 
 ### Post-hoc 30 000-epoch diagnostic (not the primary comparison)
 
-B's PDE loss was still decreasing at 15 000 epochs, so after seeing the primary result the same code and schedule were rerun with only the epoch count doubled. This was decided after the fact, on five seeds, and is a diagnostic of the optimisation budget, not a benchmark. Data: `results/ab_results_30000epochs.json`, `results/ab_results_30000epochs.csv`. Runtimes in that file are not comparable with the 15 000-epoch file because the A and B runs shared the CPU.
+B's PDE loss was still decreasing at 15 000 epochs, so after seeing the primary result the same code and schedule were rerun with only the epoch count doubled. This was decided after the fact, on five seeds, and is a diagnostic of the optimisation budget, not a benchmark. Data: `results/ab_results_30000epochs.json`, `results/ab_results_30000epochs.csv`. Runtimes in that file are not comparable with the 15 000-epoch file because the A and B runs shared the CPU. All ten runs reproduce bit for bit from the current code on CPU ([evidence](docs/PERIODIC_BC_EVIDENCE.md)).
 
 | Metric | A, 30 000 epochs | B, 30 000 epochs |
 |---|---|---|
