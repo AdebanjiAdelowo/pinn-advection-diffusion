@@ -19,7 +19,7 @@ Physics-Informed Neural Networks (PINNs) train a neural network to satisfy a dif
 
 The network is trained using the PDE residual, the initial condition and periodic boundary conditions. The repository keeps both the original boundary formulation and a corrected formulation that enforces periodicity of both the solution and its spatial derivative, as required for the intended second-order periodic problem.
 
-The project is best viewed as a controlled PINN study, not as evidence that a PINN is preferable to a classical solver for this simple linear PDE. The two formulations are compared below over five paired seeds with identical training budgets; the PINN has not been compared against a conventional numerical solver.
+The project is best viewed as a controlled PINN study, not as evidence that a PINN is preferable to a classical solver for this simple linear PDE. The two formulations are compared below over five paired seeds with identical training budgets, and against a Crank-Nicolson finite-difference solver, a Fourier spectral solution and an independent DeepXDE implementation.
 
 ## Scientific status at a glance
 
@@ -32,7 +32,7 @@ The project is best viewed as a controlled PINN study, not as evidence that a PI
 | **Methods** | PyTorch automatic differentiation with PDE, initial-condition and periodic boundary losses |
 | **Verified so far** | Exact PDE/IC traces and the need for both value and derivative periodicity for the intended second-order spatial problem; the five-seed, 15 000-epoch A/B results reproduce bit for bit from the current code on CPU ([evidence](docs/PERIODIC_BC_EVIDENCE.md)) |
 | **Current finding** | Corrected formulation B is mathematically complete; a fixed training budget does not guarantee lower global error than historical value-only formulation A |
-| **Pending update** | Comparison against a classical numerical baseline (the multi-seed A/B comparison with identical budgets and all loss components is in the Results section) |
+| **Classical and DeepXDE comparison** | Crank-Nicolson reaches 1.1e-4 relative L2 error in milliseconds, about 60 times lower than the PINN; an independent DeepXDE implementation of B reaches 1.8e-3 at the same budget ([details](docs/CLASSICAL_AND_DEEPXDE_COMPARISON.md)) |
 
 ## Approach
 
@@ -136,6 +136,19 @@ This suggests that B benefits from additional optimisation budget: B is lower th
 
 The corrected loss enforces the intended periodic derivative condition and reduces the corresponding boundary mismatch substantially and consistently. At the original fixed training budget, this mathematical correction does not translate into a reliable improvement in global $L^2$ accuracy and increases the measured PDE residual, indicating an unresolved optimisation and loss-balancing trade-off.
 
+### Comparison with a classical solver and with DeepXDE
+
+All errors are on the same 300 × 150 grid, against the exact solution. Details, the convergence study and the setup of each method: [docs/CLASSICAL_AND_DEEPXDE_COMPARISON.md](docs/CLASSICAL_AND_DEEPXDE_COMPARISON.md).
+
+| Method | Relative $L^2$ error of $u$ | CPU time |
+|---|---|---|
+| Fourier spectral, 64 modes | 3.2e-16 | 0.035 s |
+| Crank-Nicolson finite differences, 299 nodes (second order, verified) | 1.1e-4 | 0.003 s |
+| PINN, this repository, formulation B, 15 000 epochs, 5 seeds | 6.76e-3 ± 4.07e-3 | about 160 s per run |
+| PINN, DeepXDE 1.15.1, formulation B, 15 000 iterations, 5 seeds | 1.77e-3 ± 0.43e-3 | about 185 s per run |
+
+For this linear periodic problem the classical methods are far more accurate and several orders of magnitude cheaper; the PINN results are of interest for what they show about formulation and training, not as a competing solver. The DeepXDE implementation uses the same loss terms, network size, optimiser, schedule, budget and point counts, redrawn every iteration, but a different initialisation (Glorot normal), a PDE residual that also covers the initial and boundary points, and different random streams. It trains formulation B to a lower error and PDE residual than this repository's implementation, which supports reading B's weak 15 000-epoch result as an optimisation issue rather than a flaw of the corrected formulation; which difference is responsible was not tested.
+
 ## Limitations
 
 - One PDE, one smooth low-frequency initial condition, one network size, unit loss weights that were not tuned, and five seeds. Nothing here says how the two formulations compare for sharper solutions or other coefficients.
@@ -162,6 +175,14 @@ Reproduce the comparison and figures (about 25 min for five seeds at 15 000 epoc
 python run_ab.py --seeds 42 0 1 2 3
 python run_ab.py --seeds 42 0 1 2 3 --epochs 30000
 python plot_ab.py --run-dir results/<run-id>
+```
+
+Classical baselines (seconds) and the DeepXDE comparison (about 16 min for five seeds on a laptop CPU; DeepXDE is in the optional uv group `deepxde`):
+
+```bash
+uv run python run_classical.py
+uv sync --group deepxde
+DDE_BACKEND=pytorch uv run --group deepxde python run_deepxde.py --seeds 42 0 1 2 3
 ```
 
 `run_ab.py` trains every run of every execution (nothing is cached), and stores the per-run records, the checkpoints, the timings and the environment in the run directory. `plot_ab.py` writes its figures to `results/<run-id>/figures/`.

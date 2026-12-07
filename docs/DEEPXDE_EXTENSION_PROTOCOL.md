@@ -1,6 +1,6 @@
 # DeepXDE forward-PINN validation extension
 
-Status: PLANNED; existing five-seed PyTorch A/B results remain the baseline.
+Status: IMPLEMENTED AND RUN (7 December 2026), formulation B, five seeds, 15 000 iterations, CPU. Results, deviations from this protocol and two DeepXDE issues found on the way: [CLASSICAL_AND_DEEPXDE_COMPARISON.md](CLASSICAL_AND_DEEPXDE_COMPARISON.md). The existing five-seed PyTorch A/B results remain the baseline.
 
 ## Controlled comparison
 Implement the same PDE u_t+c u_x=nu u_xx with c=1, nu=0.05, T=0.5, sinusoidal initial condition and both value and derivative periodicity. Compare DeepXDE PyTorch backend with the existing implementation using matched evaluation grids, fixed seeds and transparent training budgets.

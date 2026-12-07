@@ -1,0 +1,9 @@
+study,method,n,dt,relative_l2_u,max_abs_error_u,observed_order,wall_s_median
+convergence,crank_nicolson_fd,16,6.250000e-02,4.963560e-02,4.406455e-02,nan,4.520800e-05
+convergence,crank_nicolson_fd,32,3.125000e-02,1.276464e-02,1.113237e-02,1.9592,6.762500e-05
+convergence,crank_nicolson_fd,64,1.562500e-02,3.225439e-03,2.788716e-03,1.9846,1.187920e-04
+convergence,crank_nicolson_fd,128,7.812500e-03,8.099785e-04,6.977503e-04,1.9935,3.531670e-04
+convergence,crank_nicolson_fd,256,3.906250e-03,2.029042e-04,1.744826e-04,1.9971,1.544208e-03
+convergence,crank_nicolson_fd,512,1.953125e-03,5.077454e-05,4.362324e-05,1.9986,8.290833e-03
+pinn_grid,crank_nicolson_fd,299,1.677852e-03,1.125008e-04,9.668696e-05,,3.271584e-03
+pinn_grid,fourier_spectral,64,,3.188418e-16,1.110223e-15,,3.535521e-02
