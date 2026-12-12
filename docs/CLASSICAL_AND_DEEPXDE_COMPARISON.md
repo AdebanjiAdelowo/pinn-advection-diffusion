@@ -62,7 +62,7 @@ Remaining differences, which the comparison cannot separate:
 | RMS of u(0,t) - u(1,t) | 4.08e-3 ± 1.09e-3 | 3.68e-3 ± 1.06e-3 | 2.25e-3 ± 0.43e-3 |
 | RMS of u_x(0,t) - u_x(1,t) | 1.31e-1 ± 3.8e-2 | 9.18e-3 ± 5.61e-3 | 4.49e-3 ± 1.64e-3 |
 
-Every DeepXDE seed (1.38e-3 to 2.42e-3) has a lower relative L2 error than every base-study run of either formulation at 15 000 epochs (A: 5.14e-3 to 6.16e-3; B: 2.33e-3 to 1.28e-2). The DeepXDE spread across seeds is also much smaller than base-study B's.
+Every DeepXDE seed (1.38e-3 to 2.42e-3) has a lower relative L2 error than every run of formulation A (5.14e-3 to 6.16e-3) and than four of the five runs of B (2.33e-3 to 1.28e-2). The ranges of DeepXDE and B overlap slightly: the best B run (seed 42, 2.33e-3) is below the worst DeepXDE run (seed 3, 2.42e-3). The DeepXDE spread across seeds is also much smaller than base-study B's.
 
 ### Interpretation
 
@@ -118,7 +118,7 @@ The bottom line is unchanged: the corrected formulation B is sensitive to how it
 
 Both are covered by tests in `tests/test_deepxde_comparison.py`.
 
-1. **Stale initial-condition targets under resampling.** On the PyTorch backend, DeepXDE caches IC target values by the Python `id()` of the point array, assuming the points never change. When points are redrawn, a new array can reuse a freed id and receive the targets of the previous points. Training then collapsed to u ≈ 0: after 1000 iterations the IC loss stayed at 0.49 and the relative L2 error at 1.0, for three initialisations and two seeds, while fixed points trained normally. `deepxde_comparison.py` replaces the cached IC function with one that is recomputed each time; after the fix, resampled training at 1000 iterations matched the fixed-point runs.
+1. **Stale initial-condition targets under resampling.** On the PyTorch backend, DeepXDE caches IC target values by the Python `id()` of the point array, assuming the points never change. When points are redrawn, a new array can reuse a freed id and receive the targets of the previous points. Training then collapsed to u ≈ 0: after 1000 iterations the IC loss stayed at 0.47 to 0.50 for three initialisations and two seeds, while fixed points trained normally. The relative L2 error, measured for seed 0 after 300 and after 2000 iterations, was about 1.0. `deepxde_comparison.py` replaces the cached IC function with one that is recomputed each time; after the fix, resampled training at 1000 iterations matched the fixed-point runs.
 2. **Silent accelerator selection.** Importing DeepXDE sets the torch default device to MPS (or CUDA) when available, so the first timing check ran on the Apple GPU. `import_deepxde()` resets the default to CPU, and `train` refuses to return a network that is not on CPU.
 
 Two smaller adaptations: a geometry subclass places exactly 100 boundary points at each end at the same random times (DeepXDE's sampler splits them at random and its resampler stops if the count changes), and boundary and initial points are recognised by exact equality, because DeepXDE's float32 tolerance occasionally counted an interior point with t ≈ 3.5e-7 as an initial point.
