@@ -13,7 +13,7 @@ The networks are written in PyTorch and checked against the exact solution, two 
 
 - **The derivative condition does what it should.** Adding it reduces the derivative mismatch at the boundary by 7 to 38 times, in every seed.
 - **It does not by itself make the solution more accurate.** At the fixed budget of 15 000 iterations the error of $u$ is lower for two seeds and higher for three, and the PDE residual is higher in all five.
-- **Initialisation has a large effect.** Changing only the weight initialisation lowers the mean error of the corrected formulation from 6.8e-3 to 3.0e-3.
+- **Initialisation has a large effect.** Changing only the weight initialisation lowers the mean error of the corrected formulation from 7.7e-3 to 3.4e-3 over 20 seeds, and accounts for most of the difference from DeepXDE.
 - **A classical solver is the right tool for this equation.** Crank-Nicolson is about 60 times more accurate than the PINN and runs in milliseconds.
 
 ## Problem
@@ -73,7 +73,7 @@ flowchart LR
 | Optimiser | Adam, learning rate $10^{-3}$, halved every 5000 iterations |
 | Points per iteration | 2000 PDE, 200 initial, 100 boundary pairs, all redrawn |
 | Budget | 15 000 iterations |
-| Seeds | 42, 0, 1, 2, 3 |
+| Seeds | 42, 0, 1, 2, 3 for A against B; 4 to 18 added for the DeepXDE comparison |
 
 ## Results
 
@@ -119,21 +119,21 @@ B is now lower than A for four seeds and tied for one, while A's derivative mism
 |---|---|---|
 | Fourier spectral, 64 modes | 3.2e-16 | 0.035 s |
 | Crank-Nicolson finite differences, 299 nodes | 1.1e-4 | 0.003 s |
-| PINN, this repository, formulation B | 6.76e-3 ± 4.07e-3 | about 160 s per run |
-| PINN, DeepXDE 1.15.1, formulation B | 1.77e-3 ± 0.43e-3 | about 185 s per run |
+| PINN, this repository, formulation B, 20 seeds | 7.68e-3 ± 4.80e-3 | about 160 s per run |
+| PINN, DeepXDE 1.15.1, formulation B, 20 seeds | 3.47e-3 ± 2.54e-3 | about 185 s per run |
 
 The Crank-Nicolson solver shows its expected second-order convergence. The Fourier solution is exact to round-off because the initial condition is a single mode, so it serves as a reference.
 
-The DeepXDE implementation uses the same loss terms, network size, optimiser, budget and point counts, but Glorot initialisation, a PDE residual that also covers the initial and boundary points, and different random streams. Switching on the first two in this repository's code, one at a time and with identical training points, shows that initialisation is the main factor:
+The DeepXDE implementation uses the same loss terms, network size, optimiser, budget and point counts, but Glorot initialisation, a PDE residual that also covers the initial and boundary points, and different random streams. Switching on the first two in this repository's code shows what they contribute:
 
-| Formulation B, 5 seeds | Relative $L^2$ error of $u$ |
-|---|---|
-| default initialisation | 6.76e-3 ± 4.07e-3 |
-| + PDE residual at initial and boundary points | 6.18e-3 ± 5.78e-3 |
-| + Glorot initialisation | 3.04e-3 ± 1.60e-3 |
-| + both | 3.76e-3 ± 2.94e-3 |
+| Formulation B, 20 seeds | Relative $L^2$ error of $u$ | Geometric mean |
+|---|---|---|
+| this repository, default initialisation | 7.68e-3 ± 4.80e-3 | 6.5e-3 |
+| this repository, Glorot initialisation | 3.40e-3 ± 2.82e-3 | 2.7e-3 |
+| this repository, Glorot + PDE residual at initial and boundary points | 3.18e-3 ± 2.17e-3 | 2.7e-3 |
+| DeepXDE | 3.47e-3 ± 2.54e-3 | 2.9e-3 |
 
-Together the two changes close about half of the gap to DeepXDE on a log scale. Five seeds are too few to say whether the rest is sampling variation.
+Glorot initialisation lowers the error in 15 of 20 seeds, by a factor of about 2.4 on average. With both changes, no difference from DeepXDE is detected: on the 15 seeds reserved for this test, the ratio of geometric mean errors (this repository / DeepXDE) is 0.73, with a 95 % interval of 0.48 to 1.09. An earlier comparison on five seeds had suggested an unexplained advantage for DeepXDE; those five DeepXDE runs were unusually accurate.
 
 Setup, convergence study and per-seed results: [docs/CLASSICAL_AND_DEEPXDE_COMPARISON.md](docs/CLASSICAL_AND_DEEPXDE_COMPARISON.md).
 
@@ -193,7 +193,7 @@ The suite runs on CPU without network access. It checks the loss terms and diagn
 | `pinn.py` | network, loss and training loop |
 | `diagnostics.py` | metrics computed after training |
 | `run_ab.py`, `plot_ab.py` | comparison of formulations A and B, and its figures |
-| `run_ablation.py` | effect of initialisation and residual points |
+| `run_ablation.py`, `analyze_seeds.py` | effect of initialisation and residual points, and the 20-seed analysis |
 | `classical_baselines.py`, `fourier_reference.py`, `run_classical.py` | classical solvers |
 | `deepxde_comparison.py`, `run_deepxde.py` | DeepXDE implementation |
 | `results/` | committed results and figures |
